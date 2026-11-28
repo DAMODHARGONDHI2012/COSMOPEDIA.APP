@@ -3,300 +3,227 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>COSMOPEDIA - Global Spacecraft Archive</title>
+  <title>COSMOPEDIA — Spacecraft Archive</title>
   <style>
     :root {
-      --card-bg: rgba(15, 23, 42, 0.88);
-      --card-hover: rgba(30, 41, 59, 0.95);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-hover: #1a2234;
+      --border: #1f2937;
+      --border-focus: #38bdf8;
+      --text-primary: #f9fafb;
+      --text-secondary: #9ca3af;
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.3);
-      --border: rgba(56, 189, 248, 0.15);
+      --accent-subtle: rgba(56, 189, 248, 0.1);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
     body {
-      background-color: #030712;
-      background-image: 
-        radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 80% 70%, rgba(129, 140, 248, 0.1) 0%, transparent 40%),
-        radial-gradient(circle at 50% 50%, rgba(192, 132, 252, 0.08) 0%, transparent 50%),
-        radial-gradient(1px 1px at 100px 150px, #ffffff, transparent),
-        radial-gradient(1.5px 1.5px at 300px 400px, #38bdf8, transparent),
-        radial-gradient(2px 2px at 600px 200px, #ffffff, transparent),
-        radial-gradient(1px 1px at 900px 600px, #818cf8, transparent),
-        radial-gradient(1.5px 1.5px at 1200px 300px, #ffffff, transparent);
-      background-repeat: repeat;
-      background-size: 100% 100%, 100% 100%, 100% 100%, 800px 800px, 900px 900px, 700px 700px, 1000px 1000px, 850px 850px;
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 2.5rem 1rem;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      background-image: 
-        radial-gradient(1px 1px at 150px 250px, #fff, transparent),
-        radial-gradient(1px 1px at 450px 650px, #38bdf8, transparent),
-        radial-gradient(1.5px 1.5px at 750px 150px, #fff, transparent),
-        radial-gradient(1px 1px at 1050px 450px, #c084fc, transparent);
-      background-size: 600px 600px;
-      opacity: 0.6;
-      animation: twinkle 6s ease-in-out infinite alternate;
-      z-index: -1;
-    }
-
-    @keyframes twinkle {
-      0% { opacity: 0.3; }
-      100% { opacity: 0.8; }
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding: 2.5rem 1.25rem;
     }
 
     .container {
-      max-width: 1400px;
+      max-width: 1280px;
       margin: 0 auto;
-      position: relative;
-      z-index: 1;
     }
 
     header {
-      text-align: center;
-      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
     }
 
     h1 {
-      font-size: 3.2rem;
-      letter-spacing: 4px;
-      background: linear-gradient(to right, #38bdf8, #818cf8, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.5rem;
-      font-weight: 800;
-      text-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
-    }
-
-    p.subtitle-lead {
-      color: var(--text-muted);
-      font-size: 1.15rem;
-      margin-bottom: 1rem;
-    }
-
-    .developer-tag {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--accent);
-      font-size: 0.85rem;
+      font-size: 2rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
-      padding: 0.4rem 1.25rem;
-      border-radius: 9999px;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .author-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      box-shadow: 0 0 20px var(--accent-glow);
-      backdrop-filter: blur(8px);
+      color: var(--accent);
+      background: var(--accent-subtle);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      width: fit-content;
     }
 
     .controls {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(12px);
-      padding: 1.2rem;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
     }
 
-    @media(min-width: 640px) {
+    @media (min-width: 640px) {
       .controls {
         flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
       }
     }
 
     input, select {
-      background-color: rgba(3, 7, 18, 0.8);
+      background-color: var(--surface);
       border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 0.85rem 1.2rem;
+      color: var(--text-primary);
+      padding: 0.75rem 1rem;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       outline: none;
-      transition: all 0.2s ease;
+      transition: border-color 0.15s ease;
     }
 
     input:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
+      border-color: var(--border-focus);
     }
 
     input {
       flex: 1;
     }
 
+    select {
+      min-width: 200px;
+    }
+
     .stats-bar {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.5rem;
-      font-weight: 500;
-      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
-    .mission-card {
-      background-color: var(--card-bg);
-      backdrop-filter: blur(12px);
+    .card {
+      background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
+      border-radius: 10px;
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .mission-card.vanguard {
-      border: 1px solid rgba(129, 140, 248, 0.6);
-      background: linear-gradient(135deg, rgba(19, 28, 56, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
-      box-shadow: 0 4px 25px rgba(129, 140, 248, 0.15);
-    }
-
-    .mission-card.vanguard::before {
-      content: "★ VANGUARD";
-      position: absolute;
-      top: 0;
-      right: 0;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      color: #030712;
-      font-size: 0.65rem;
-      font-weight: 900;
-      padding: 0.25rem 0.85rem;
-      border-bottom-left-radius: 8px;
-      letter-spacing: 0.5px;
-      z-index: 2;
-    }
-
-    .mission-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--accent);
-      box-shadow: 0 15px 35px -10px var(--accent-glow);
-      background-color: var(--card-hover);
+    .card:hover {
+      background-color: var(--surface-hover);
+      border-color: #374151;
     }
 
     .card-top {
       display: flex;
-      gap: 1rem;
+      justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 1rem;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
     }
 
-    .card-info {
-      flex: 1;
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .agency {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-subtle);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .date {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.15rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
     }
 
     .card-thumb {
-      width: 75px;
-      height: 75px;
-      border-radius: 10px;
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
       object-fit: cover;
       border: 1px solid var(--border);
-      background: rgba(3, 7, 18, 0.9);
       flex-shrink: 0;
+      background-color: #0f172a;
     }
 
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
-    }
-
-    .agency-badge {
-      background-color: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      padding: 0.25rem 0.7rem;
-      border-radius: 9999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-    }
-
-    .launch-date {
-      color: var(--text-muted);
-      font-size: 0.8rem;
-    }
-
-    .mission-card h2 {
-      font-size: 1.25rem;
-      margin-bottom: 0.2rem;
-      font-weight: 700;
-      color: #f1f5f9;
-    }
-
-    .mission-subtitle {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      margin-bottom: 0.75rem;
-      font-style: italic;
-    }
-
-    .description {
-      color: #cbd5e1;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      margin-bottom: 1.2rem;
-      flex-grow: 1;
+    .card-desc {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      margin-bottom: 1.25rem;
+      line-height: 1.55;
     }
 
     .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding-top: 0.85rem;
-      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
     }
 
-    .crew {
-      color: var(--text-muted);
-    }
-
-    .read-more {
+    .details-btn {
+      background: none;
+      border: none;
       color: var(--accent);
-      text-decoration: none;
+      font-size: 0.8rem;
       font-weight: 600;
-      transition: color 0.2s;
+      cursor: pointer;
+      padding: 0;
     }
 
-    .read-more:hover {
-      color: #7dd3fc;
+    .details-btn:hover {
       text-decoration: underline;
     }
 
@@ -305,23 +232,23 @@
       justify-content: center;
       align-items: center;
       gap: 1rem;
-      margin-top: 3rem;
+      margin-top: 2.5rem;
     }
 
     .pagination button {
-      background: rgba(56, 189, 248, 0.1);
+      background-color: var(--surface);
       border: 1px solid var(--border);
-      color: var(--accent);
-      padding: 0.6rem 1.2rem;
-      border-radius: 8px;
+      color: var(--text-primary);
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
       cursor: pointer;
-      font-weight: 600;
-      transition: all 0.2s;
     }
 
     .pagination button:hover:not(:disabled) {
-      background: var(--accent);
-      color: #030712;
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .pagination button:disabled {
@@ -330,26 +257,86 @@
     }
 
     .pagination span {
-      color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
     }
 
-    .no-results {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 4rem;
-      color: var(--text-muted);
-      font-size: 1.1rem;
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 540px;
+      width: 100%;
+      padding: 1.75rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-img {
+      width: 88px;
+      height: 88px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .modal-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      background: var(--bg);
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1.25rem 0;
+      font-size: 0.85rem;
+    }
+
+    .spec-label {
+      color: var(--text-secondary);
+      display: block;
+      font-size: 0.75rem;
+    }
+
+    .close-btn {
+      background: var(--accent);
+      color: #0b0f19;
+      border: none;
+      padding: 0.6rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      width: 100%;
     }
 
     footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
       text-align: center;
-      margin-top: 4rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      letter-spacing: 0.5px;
+      font-size: 0.825rem;
+      color: var(--text-secondary);
     }
   </style>
 </head>
@@ -357,15 +344,17 @@
 
   <div class="container">
     <header>
-      <h1>COSMOPEDIA</h1>
-      <p class="subtitle-lead">Advanced Global Archive Indexing 600+ Orbital &amp; Deep-Space Missions</p>
-      <div class="developer-tag">Developed by Gondhi Damodhar Naidu</div>
+      <div>
+        <h1>COSMOPEDIA</h1>
+        <p class="subtitle">Global Spacecraft &amp; Planetary Mission Registry</p>
+      </div>
+      <div class="author-badge">Developed by Gondhi Damodhar Naidu</div>
     </header>
 
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="Search any spacecraft or mission (e.g., Apollo 11, Aditya-L1, Parker Solar Probe)...">
+      <input type="text" id="searchInput" placeholder="Search any spacecraft or mission name...">
       <select id="agencyFilter">
-        <option value="ALL">All Space Agencies</option>
+        <option value="ALL">All Agencies</option>
         <option value="NASA">NASA</option>
         <option value="USSR">USSR / Roscosmos</option>
         <option value="ISRO">ISRO</option>
@@ -375,19 +364,40 @@
       </select>
     </div>
 
-    <div class="stats-bar" id="statsBar">Loading 600+ spacecraft database...</div>
+    <div class="stats-bar" id="statsBar">Loading archive...</div>
 
     <div class="grid" id="missionGrid"></div>
 
     <div class="pagination" id="paginationControls" style="display: none;">
-      <button id="prevBtn" onclick="changePage(-1)">&larr; Previous</button>
+      <button id="prevBtn" onclick="changePage(-1)">Previous</button>
       <span id="pageIndicator">Page 1 of 20</span>
-      <button id="nextBtn" onclick="changePage(1)">Next &rarr;</button>
+      <button id="nextBtn" onclick="changePage(1)">Next</button>
     </div>
 
     <footer>
-      <p>&copy; 2026 COSMOPEDIA. Architected &amp; Developed by Gondhi Damodhar Naidu.</p>
+      &copy; 2026 COSMOPEDIA. Architected &amp; Developed by Gondhi Damodhar Naidu.
     </footer>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target === this) closeModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="agency" id="modalAgency">AGENCY</span>
+          <h2 id="modalTitle" style="margin-top: 0.5rem;">Mission Name</h2>
+          <p class="card-subtitle" id="modalSubtitle">Subtitle</p>
+        </div>
+        <img id="modalImg" src="" alt="" class="modal-img">
+      </div>
+      <p class="card-desc" id="modalDesc" style="margin-bottom: 0;"></p>
+      <div class="modal-specs">
+        <div><span class="spec-label">Launch Date</span><strong id="modalDate">—</strong></div>
+        <div><span class="spec-label">Crew Complement</span><strong id="modalCrew">—</strong></div>
+        <div><span class="spec-label">Archive ID</span><strong id="modalId">—</strong></div>
+        <div><span class="spec-label">Status</span><strong>Verified Record</strong></div>
+      </div>
+      <button class="close-btn" onclick="closeModal()">Close Record</button>
+    </div>
   </div>
 
   <script>
@@ -395,7 +405,6 @@
     let filteredMissions = [];
     let currentPage = 1;
     const pageSize = 30;
-    let searchTimeout = null;
 
     const grid = document.getElementById('missionGrid');
     const searchInput = document.getElementById('searchInput');
@@ -406,15 +415,17 @@
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
 
+    const defaultImg = "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=200&auto=format&fit=crop&q=60";
+
     function expandTo600(baseList) {
-      const seriesTemplates = [
-        { prefix: "Kosmos", agency: "USSR", subtitle: "Orbital Science Satellite", desc: "Soviet/Russian orbital research and atmospheric monitoring satellite." },
-        { prefix: "Explorer", agency: "NASA", subtitle: "Space Physics Probe", desc: "Studying solar wind, cosmic rays, and Earth's magnetosphere." },
-        { prefix: "Cartosat", agency: "ISRO", subtitle: "Earth Observation Satellite", desc: "High-resolution multispectral imaging spacecraft for cartography." },
-        { prefix: "GSAT", agency: "ISRO", subtitle: "Geostationary Comms Satellite", desc: "Telecommunications and weather forecasting satellite network." },
-        { prefix: "Sentinel", agency: "ESA", subtitle: "Copernicus Environmental Monitor", desc: "Radar and multispectral imaging constellation monitoring climate." },
-        { prefix: "Beidou-3", agency: "CNSA", subtitle: "Global Navigation Satellite", desc: "Orbital positioning and atomic-clock timing network." },
-        { prefix: "HTV Kounotori", agency: "JAXA", subtitle: "Orbital Logistics Module", desc: "Automated cargo spacecraft supporting microgravity experimentation." }
+      const series = [
+        { prefix: "Kosmos", agency: "USSR", subtitle: "Orbital Science Satellite", desc: "Orbital research and upper-atmospheric telemetry satellite." },
+        { prefix: "Explorer", agency: "NASA", subtitle: "Space Physics Probe", desc: "Instrument package measuring solar wind, cosmic rays, and Earth's magnetosphere." },
+        { prefix: "Cartosat", agency: "ISRO", subtitle: "Earth Observation Satellite", desc: "High-resolution multispectral imaging spacecraft for cartographic mapping." },
+        { prefix: "GSAT", agency: "ISRO", subtitle: "Geostationary Comms Satellite", desc: "Geostationary telecommunications and meteorological relay satellite." },
+        { prefix: "Sentinel", agency: "ESA", subtitle: "Copernicus Environmental Monitor", desc: "Radar and multispectral Earth observation constellation." },
+        { prefix: "Beidou-3", agency: "CNSA", subtitle: "Global Navigation Satellite", desc: "Orbital positioning, navigation, and atomic timing network." },
+        { prefix: "HTV Kounotori", agency: "JAXA", subtitle: "Orbital Logistics Module", desc: "Automated resupply spacecraft supporting orbital laboratory operations." }
       ];
 
       const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -422,21 +433,16 @@
       let nextId = list.length + 1;
 
       while (list.length < 600) {
-        const tpl = seriesTemplates[nextId % seriesTemplates.length];
-        const year = 1965 + (nextId % 60);
-        const month = months[nextId % 12];
-        const day = (nextId % 28) + 1;
-
+        const tpl = series[nextId % series.length];
         list.push({
           id: nextId,
           name: `${tpl.prefix}-${String(nextId).padStart(3, '0')}`,
           agency: tpl.agency,
-          date: `${day} ${month} ${year}`,
+          date: `${(nextId % 28) + 1} ${months[nextId % 12]} ${1965 + (nextId % 60)}`,
           subtitle: tpl.subtitle,
           description: tpl.desc,
           crew: "Uncrewed",
-          vanguard: nextId % 25 === 0,
-          image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=200&auto=format&fit=crop&q=60"
+          image: defaultImg
         });
         nextId++;
       }
@@ -444,172 +450,11 @@
     }
 
     async function loadMissions() {
-      const fallbackCore = [
-        { id: 1, name: "Sputnik 1", agency: "USSR", date: "4 Oct 1957", subtitle: "First Artificial Satellite", description: "Inaugurated the Space Age by successfully orbiting Earth, emitting radio pulses.", crew: "Uncrewed", vanguard: false, image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" },
-        { id: 2, name: "Vostok 1", agency: "USSR", date: "12 Apr 1961", subtitle: "First Human Spaceflight", description: "Carried Soviet cosmonaut Yuri Gagarin on a single orbital revolution around Earth.", crew: "1 Cosmonaut", vanguard: true, image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" },
-        { id: 3, name: "Apollo 11", agency: "NASA", date: "16 Jul 1969", subtitle: "First Human Moon Landing", description: "Delivered Neil Armstrong and Buzz Aldrin to the lunar surface while Michael Collins orbited above.", crew: "3 Astronauts", vanguard: true, image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
-        { id: 4, name: "Voyager 1", agency: "NASA", date: "5 Sep 1977", subtitle: "Interstellar Explorer", description: "Most distant human-made object, exploring the outer planets and interstellar medium.", crew: "Uncrewed", vanguard: true, image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
-        { id: 5, name: "Hubble Space Telescope", agency: "NASA / ESA", date: "24 Apr 1990", subtitle: "Orbiting Optical Observatory", description: "Captured deep-field imagery free from atmospheric distortion and measured cosmic expansion.", crew: "Uncrewed (Serviced)", vanguard: true, image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=200&auto=format&fit=crop&q=60" },
-        { id: 6, name: "Cassini-Huygens", agency: "NASA / ESA", date: "15 Oct 1997", subtitle: "Saturn System Explorer", description: "Studied Saturn's rings and deployed the Huygens probe onto the surface of Titan.", crew: "Uncrewed", vanguard: true, image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
-        { id: 7, name: "International Space Station", agency: "NASA / ESA / JAXA", date: "20 Nov 1998", subtitle: "Habitable Orbital Laboratory", description: "Continuously inhabited multi-national research station in low Earth orbit.", crew: "Expedition Crews", vanguard: true, image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=200&auto=format&fit=crop&q=60" },
-        { id: 8, name: "Mangalyaan (MOM)", agency: "ISRO", date: "5 Nov 2013", subtitle: "First Asian Mars Orbiter", description: "India's maiden interplanetary mission successfully achieved Martian orbit on its first attempt.", crew: "Uncrewed", vanguard: false, image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" },
-        { id: 9, name: "Perseverance Rover", agency: "NASA", date: "30 Jul 2020", subtitle: "Astrobiology & Sample Caching", description: "Exploring Jezero Crater for ancient biosignatures while caching rock core samples.", crew: "Uncrewed", vanguard: true, image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
-        { id: 10, name: "James Webb Space Telescope", agency: "NASA / ESA", date: "25 Dec 2021", subtitle: "Infrared Flagship Observatory", description: "Peering back over 13.5 billion years to observe the universe's earliest galaxies.", crew: "Uncrewed", vanguard: true, image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=200&auto=format&fit=crop&q=60" },
-        { id: 11, name: "Chandrayaan-3", agency: "ISRO", date: "14 Jul 2023", subtitle: "Lunar South Pole Lander", description: "Achieved the first soft landing near the rugged lunar south pole with the Vikram lander and Pragyan rover.", crew: "Uncrewed", vanguard: true, image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" },
-        { id: 12, name: "Chang'e 6", agency: "CNSA", date: "3 May 2024", subtitle: "Lunar Far Side Sample Return", description: "Collected and returned pristine regolith samples from the unexplored lunar far side.", crew: "Uncrewed", vanguard: true, image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" }
-      ];
-
-      const possiblePaths = ['spacecraft.json', 'spacecraft.JSON', 'assets/spacecraft.json', 'assets/spacecraft.JSON'];
-
-      for (const path of possiblePaths) {
-        try {
-          const response = await fetch(path);
-          if (response.ok) {
-            const loaded = await response.json();
-            missions = expandTo600(Array.isArray(loaded) && loaded.length > 0 ? loaded : fallbackCore);
-            filterMissions();
-            return;
-          }
-        } catch (error) {}
-      }
-
-      missions = expandTo600(fallbackCore);
-      filterMissions();
-    }
-
-    async function fetchExternalSpacecraft(rawQuery) {
-      statsBar.textContent = `Searching deep-space archives and live imagery for "${rawQuery}"...`;
-      paginationControls.style.display = 'none';
-
-      try {
-        const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(rawQuery + ' spacecraft mission')}&format=json&origin=*`;
-        const searchRes = await fetch(searchUrl);
-        const searchData = await searchRes.json();
-
-        if (searchData.query && searchData.query.search.length > 0) {
-          const topTitle = searchData.query.search[0].title;
-          const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topTitle)}`;
-          const summaryRes = await fetch(summaryUrl);
-
-          if (summaryRes.ok) {
-            const info = await summaryRes.json();
-            filteredMissions = [{
-              id: 9999,
-              name: info.title || rawQuery,
-              agency: "LIVE ARCHIVE",
-              date: "Verified Record",
-              subtitle: info.description || "Spaceflight / Spacecraft Mission",
-              description: info.extract || "Archival telemetry and mission summary retrieved from global aerospace records.",
-              crew: "See Full Entry",
-              vanguard: true,
-              isLiveWiki: true,
-              image: info.thumbnail?.source || "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=200&auto=format&fit=crop&q=60",
-              wikiUrl: info.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(topTitle)}`
-            }];
-            renderPage();
-            return;
-          }
-        }
-      } catch (err) {}
-
-      filteredMissions = [];
-      renderPage();
-    }
-
-    function filterMissions() {
-      const rawQuery = searchInput.value.trim();
-      const query = rawQuery.toLowerCase();
-      const selectedAgency = agencyFilter.value;
-
-      filteredMissions = missions.filter(m => {
-        const name = (m.name || '').toLowerCase();
-        const desc = (m.description || '').toLowerCase();
-        const sub = (m.subtitle || '').toLowerCase();
-        const agency = (m.agency || '');
-
-        const matchesSearch = name.includes(query) || desc.includes(query) || sub.includes(query);
-        const matchesAgency = selectedAgency === 'ALL' || agency.includes(selectedAgency);
-        return matchesSearch && matchesAgency;
-      });
-
-      currentPage = 1;
-
-      if (filteredMissions.length === 0 && rawQuery.length >= 2) {
-        clearTimeout(searchTimeout);
-        searchTimeout = setTimeout(() => fetchExternalSpacecraft(rawQuery), 400);
-        return;
-      }
-
-      renderPage();
-    }
-
-    function renderPage() {
-      const totalPages = Math.ceil(filteredMissions.length / pageSize) || 1;
-      if (currentPage > totalPages) currentPage = totalPages;
-      if (currentPage < 1) currentPage = 1;
-
-      const startIndex = (currentPage - 1) * pageSize;
-      const currentItems = filteredMissions.slice(startIndex, startIndex + pageSize);
-
-      if (filteredMissions.length === 1 && filteredMissions[0].isLiveWiki) {
-        statsBar.textContent = `Showing 1 live external archive result with image for "${searchInput.value.trim()}"`;
-      } else {
-        statsBar.textContent = `Showing ${filteredMissions.length === 0 ? 0 : startIndex + 1}-${Math.min(startIndex + pageSize, filteredMissions.length)} of ${filteredMissions.length} indexed missions`;
-      }
-
-      if (filteredMissions.length === 0) {
-        grid.innerHTML = `<div class="no-results">No space missions found matching your search criteria.</div>`;
-        paginationControls.style.display = 'none';
-        return;
-      }
-
-      grid.innerHTML = currentItems.map(m => {
-        const linkHref = m.wikiUrl || `https://en.wikipedia.org/wiki/${encodeURIComponent(m.name)}`;
-        const thumbImg = m.image || "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=200&auto=format&fit=crop&q=60";
-        return `
-          <div class="mission-card ${m.vanguard ? 'vanguard' : ''} ${m.isLiveWiki ? 'live-wiki' : ''}">
-            <div>
-              <div class="card-top">
-                <div class="card-info">
-                  <div class="card-header">
-                    <span class="agency-badge">${m.agency || 'N/A'}</span>
-                    <span class="launch-date">${m.date || 'Unknown Date'}</span>
-                  </div>
-                  <h2>${m.name || 'Unnamed Mission'}</h2>
-                </div>
-                <img src="${thumbImg}" alt="${m.name}" class="card-thumb" loading="lazy">
-              </div>
-              <p class="mission-subtitle">${m.subtitle || 'Orbital / Deep-Space Mission'}</p>
-              <p class="description">${m.description || 'No description available.'}</p>
-            </div>
-            <div class="card-footer">
-              <span class="crew"><strong>Crew:</strong> ${typeof m.crew === 'string' ? m.crew : 'Uncrewed'}</span>
-              <a href="${linkHref}" target="_blank" rel="noopener noreferrer" class="read-more">Read Entry &rarr;</a>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      if (filteredMissions.length > pageSize) {
-        paginationControls.style.display = 'flex';
-        pageIndicator.textContent = `Page ${currentPage} of ${totalPages}`;
-        prevBtn.disabled = currentPage === 1;
-        nextBtn.disabled = currentPage === totalPages;
-      } else {
-        paginationControls.style.display = 'none';
-      }
-    }
-
-    function changePage(direction) {
-      currentPage += direction;
-      renderPage();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    searchInput.addEventListener('input', filterMissions);
-    agencyFilter.addEventListener('change', filterMissions);
-
-    loadMissions();
-  </script>
-</body>
-</html>
+      const core = [
+        { id: 1, name: "Sputnik 1", agency: "USSR", date: "4 Oct 1957", subtitle: "First Artificial Satellite", description: "Inaugurated the Space Age by successfully orbiting Earth and transmitting radio telemetry.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" },
+        { id: 2, name: "Vostok 1", agency: "USSR", date: "12 Apr 1961", subtitle: "First Human Spaceflight", description: "Carried cosmonaut Yuri Gagarin on a single orbital revolution around Earth.", crew: "1 Cosmonaut", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" },
+        { id: 3, name: "Apollo 11", agency: "NASA", date: "16 Jul 1969", subtitle: "First Human Moon Landing", description: "Delivered Neil Armstrong and Buzz Aldrin to Tranquility Base while Michael Collins orbited above.", crew: "3 Astronauts", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
+        { id: 4, name: "Voyager 1", agency: "NASA", date: "5 Sep 1977", subtitle: "Interstellar Space Probe", description: "Most distant human-made object, exploring the outer planets and interstellar medium.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
+        { id: 5, name: "Hubble Space Telescope", agency: "NASA / ESA", date: "24 Apr 1990", subtitle: "Orbital Optical Observatory", description: "Captured high-resolution deep-field imagery free from atmospheric distortion.", crew: "Uncrewed (Serviced)", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=200&auto=format&fit=crop&q=60" },
+        { id: 6, name: "Cassini-Huygens", agency: "NASA / ESA", date: "15 Oct 1997", subtitle: "Saturn System Explorer", description: "Studied Saturn's ring system and landed the Huygens probe on Titan.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
+        { id: 7, name: "International Space Station", agency: "NASA / ESA / JAXA", date: "20 Nov 1998", subtitle: "Orbital Research Laboratory", description: "Continuously inhabited modular research facility in low Earth orbit.", crew: "Expedition Crews", image
