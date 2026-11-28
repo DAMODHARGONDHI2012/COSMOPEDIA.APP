@@ -1,71 +1,46 @@
-import json
-import random
+copy(JSON.stringify(Array.from({length: 600}, (_, i) => {
+  const realMissions = [
+    { name: "Sputnik 1", agency: "USSR", date: "4 Oct 1957", subtitle: "First Artificial Satellite", description: "Inaugurated the Space Age by successfully orbiting Earth, emitting radio pulses.", crew: "Uncrewed", vanguard: false },
+    { name: "Vostok 1", agency: "USSR", date: "12 Apr 1961", subtitle: "First Human Spaceflight", description: "Carried Soviet cosmonaut Yuri Gagarin on a single orbital revolution around Earth.", crew: "1 Cosmonaut", vanguard: true },
+    { name: "Apollo 11", agency: "NASA", date: "16 Jul 1969", subtitle: "First Human Moon Landing", description: "Delivered Neil Armstrong and Buzz Aldrin to the lunar surface while Michael Collins orbited above.", crew: "3 Astronauts", vanguard: true },
+    { name: "Voyager 1", agency: "NASA", date: "5 Sep 1977", subtitle: "Interstellar Explorer", description: "Most distant human-made object, exploring the outer planets and interstellar medium.", crew: "Uncrewed", vanguard: true },
+    { name: "Hubble Space Telescope", agency: "NASA / ESA", date: "24 Apr 1990", subtitle: "Orbiting Optical Observatory", description: "Captured deep-field imagery free from atmospheric distortion and measured cosmic expansion.", crew: "Uncrewed (Serviced)", vanguard: true },
+    { name: "Cassini-Huygens", agency: "NASA / ESA", date: "15 Oct 1997", subtitle: "Saturn System Explorer", description: "Studied Saturn's rings and deployed the Huygens probe onto the surface of Titan.", crew: "Uncrewed", vanguard: true },
+    { name: "International Space Station", agency: "NASA / ESA / JAXA", date: "20 Nov 1998", subtitle: "Habitable Orbital Laboratory", description: "Continuously inhabited multi-national research station in low Earth orbit.", crew: "Expedition Crews", vanguard: true },
+    { name: "Mangalyaan (MOM)", agency: "ISRO", date: "5 Nov 2013", subtitle: "First Asian Mars Orbiter", description: "India's maiden interplanetary mission successfully achieved Martian orbit on its first attempt.", crew: "Uncrewed", vanguard: false },
+    { name: "Perseverance Rover", agency: "NASA", date: "30 Jul 2020", subtitle: "Astrobiology & Sample Caching", description: "Exploring Jezero Crater for ancient biosignatures while caching rock core samples.", crew: "Uncrewed", vanguard: true },
+    { name: "James Webb Space Telescope", agency: "NASA / ESA", date: "25 Dec 2021", subtitle: "Infrared Flagship Observatory", description: "Peering back over 13.5 billion years to observe the universe's earliest galaxies.", crew: "Uncrewed", vanguard: true },
+    { name: "Chandrayaan-3", agency: "ISRO", date: "14 Jul 2023", subtitle: "Lunar South Pole Lander", description: "Achieved the first soft landing near the rugged lunar south pole with the Vikram lander and Pragyan rover.", crew: "Uncrewed", vanguard: true },
+    { name: "Chang'e 6", agency: "CNSA", date: "3 May 2024", subtitle: "Lunar Far Side Sample Return", description: "Collected and returned pristine regolith samples from the unexplored lunar far side.", crew: "Uncrewed", vanguard: true }
+  ];
 
-# 1. Core historic & Vanguard-tier missions
-core_missions = [
-    {"id": 1, "name": "Sputnik 1", "agency": "USSR", "date": "4 Oct 1957", "subtitle": "First Artificial Satellite", "description": "Inaugurated the Space Age by successfully orbiting Earth, emitting radio pulses.", "crew": "Uncrewed", "vanguard": False},
-    {"id": 2, "name": "Vostok 1", "agency": "USSR", "date": "12 Apr 1961", "subtitle": "First Human Spaceflight", "description": "Carried Soviet cosmonaut Yuri Gagarin on a single orbital revolution around Earth.", "crew": "1 Cosmonaut", "vanguard": True},
-    {"id": 3, "name": "Apollo 11", "agency": "NASA", "date": "16 Jul 1969", "subtitle": "First Human Moon Landing", "description": "Delivered Neil Armstrong and Buzz Aldrin to the lunar surface while Michael Collins orbited above.", "crew": "3 Astronauts", "vanguard": True},
-    {"id": 4, "name": "Voyager 1", "agency": "NASA", "date": "5 Sep 1977", "subtitle": "Interstellar Explorer", "description": "Most distant human-made object, exploring the outer planets and interstellar medium.", "crew": "Uncrewed", "vanguard": True},
-    {"id": 5, "name": "Hubble Space Telescope", "agency": "NASA / ESA", "date": "24 Apr 1990", "subtitle": "Orbiting Optical Observatory", "description": "Captured deep-field imagery free from atmospheric distortion and measured cosmic expansion.", "crew": "Uncrewed (Serviced)", "vanguard": true},
-    {"id": 6, "name": "Cassini-Huygens", "agency": "NASA / ESA", "date": "15 Oct 1997", "subtitle": "Saturn System Explorer", "description": "Studied Saturn's rings and deployed the Huygens probe onto the surface of Titan.", "crew": "Uncrewed", "vanguard": True},
-    {"id": 7, "name": "International Space Station", "agency": "NASA / ESA / JAXA", "date": "20 Nov 1998", "subtitle": "Habitable Orbital Laboratory", "description": "Continuously inhabited multi-national research station in low Earth orbit.", "crew": "Expedition Crews", "vanguard": True},
-    {"id": 8, "name": "Mangalyaan (MOM)", "agency": "ISRO", "date": "5 Nov 2013", "subtitle": "First Asian Mars Orbiter", "description": "India's maiden interplanetary mission successfully achieved Martian orbit on its first attempt.", "crew": "Uncrewed", "vanguard": False},
-    {"id": 9, "name": "Perseverance Rover", "agency": "NASA", "date": "30 Jul 2020", "subtitle": "Astrobiology & Sample Caching", "description": "Exploring Jezero Crater for ancient biosignatures while caching rock core samples.", "crew": "Uncrewed", "vanguard": True},
-    {"id": 10, "name": "James Webb Space Telescope", "agency": "NASA / ESA", "date": "25 Dec 2021", "subtitle": "Infrared Flagship Observatory", "description": "Peering back over 13.5 billion years to observe the universe's earliest galaxies.", "crew": "Uncrewed", "vanguard": True},
-    {"id": 11, "name": "Chandrayaan-3", "agency": "ISRO", "date": "14 Jul 2023", "subtitle": "Lunar South Pole Lander", "description": "Achieved the first soft landing near the rugged lunar south pole with the Vikram lander and Pragyan rover.", "crew": "Uncrewed", "vanguard": True},
-    {"id": 12, "name": "Chang'e 6", "agency": "CNSA", "date": "3 May 2024", "subtitle": "Lunar Far Side Sample Return", "description": "Collected and returned pristine regolith samples from the unexplored lunar far side.", "crew": "Uncrewed", "vanguard": True}
-]
+  if (i < realMissions.length) {
+    return { id: i + 1, ...realMissions[i] };
+  }
 
-# 2. Program series templates to expand cleanly to 600 entries
-program_series = [
-    ("Kosmos", "USSR", "Orbital Reconnaissance & Science Satellite", "Part of the extensive Soviet/Russian orbital satellite series conducting atmospheric, navigation, and defense research.", "Uncrewed", 1962, 2024),
-    ("Explorer", "NASA", "Space Physics & Magnetosphere Probe", "Longest-running U.S. spacecraft series studying solar wind, cosmic rays, and Earth's radiation belts.", "Uncrewed", 1958, 2023),
-    ("Soyuz MS", "USSR", "Crewed Orbital Transport Spacecraft", "Reliable three-person orbital transport vehicle ferrying expedition crews to and from orbital stations.", "3 Cosmonauts/Astronauts", 1967, 2025),
-    ("Progress MS", "USSR", "Automated Orbital Cargo Resupply", "Uncrewed expendable cargo freighter delivering fuel, oxygen, and scientific equipment to orbit.", "Uncrewed", 1978, 2025),
-    ("IRS / Cartosat", "ISRO", "High-Resolution Earth Observation", "Indian Remote Sensing spacecraft providing multispectral imagery for cartography, agriculture, and disaster management.", "Uncrewed", 1988, 2024),
-    ("GSAT / INSAT", "ISRO", "Geostationary Communications & Meteorology", "Multi-purpose satellite network supporting telecommunications, broadcasting, and weather forecasting across South Asia.", "Uncrewed", 1983, 2024),
-    ("PSLV Orbital Test", "ISRO", "Technology Demonstration Payload", "Experimental orbital platform validating indigenous avionics, propulsion, and space robotics.", "Uncrewed", 1994, 2025),
-    ("Sentinel", "ESA", "Copernicus Environmental Monitor", "Radar and multispectral imaging constellation monitoring oceans, land deformation, and climate metrics.", "Uncrewed", 2014, 2025),
-    ("Galileo FOC", "ESA", "Global Navigation Satellite System", "High-precision European orbital positioning and atomic-clock timing constellation.", "Uncrewed", 2011, 2024),
-    ("Long March / Shijian", "CNSA", "Orbital Technology & Space Science", "Experimental spacecraft testing electric propulsion, microgravity physics, and orbital debris mitigation.", "Uncrewed", 1971, 2025),
-    ("Beidou-3", "CNSA", "Global Navigation & Timing Satellite", "Medium-Earth and geostationary orbital navigation network providing global positioning services.", "Uncrewed", 2000, 2024),
-    ("H-II / HTV Kounotori", "JAXA", "Orbital Logistics & Science Module", "Automated cargo spacecraft and orbital testbeds supporting microgravity experimentation.", "Uncrewed", 1994, 2024),
-    ("GOES / NOAA", "NASA", "Geostationary Weather Observatory", "Continuous atmospheric tracking, severe storm monitoring, and space-weather solar imaging.", "Uncrewed", 1975, 2024),
-    ("Landsat", "NASA", "Multi-Decade Earth Surface Archive", "Continuous multispectral record of Earth's landmasses, forests, glaciers, and urban expansion.", "Uncrewed", 1972, 2022),
-    ("Dragon Cargo / Crew", "NASA / SpaceX", "Reusable Commercial Orbital Vehicle", "Pressurized capsule delivering scientific payloads and crews to low Earth orbit.", "Up to 4 Astronauts", 2010, 2025)
-]
+  const series = [
+    { prefix: "Kosmos", agency: "USSR", subtitle: "Orbital Science Satellite", desc: "Soviet/Russian orbital research and atmospheric monitoring satellite." },
+    { prefix: "Explorer", agency: "NASA", subtitle: "Space Physics Probe", desc: "Studying solar wind, cosmic rays, and Earth's magnetosphere." },
+    { prefix: "Soyuz MS", agency: "USSR", subtitle: "Crewed Orbital Transport", desc: "Three-person orbital transport vehicle ferrying expedition crews to orbit." },
+    { prefix: "Cartosat", agency: "ISRO", subtitle: "Earth Observation Satellite", desc: "High-resolution multispectral imaging spacecraft for cartography." },
+    { prefix: "GSAT", agency: "ISRO", subtitle: "Geostationary Comms Satellite", desc: "Telecommunications and weather forecasting satellite network." },
+    { prefix: "Sentinel", agency: "ESA", subtitle: "Copernicus Environmental Monitor", desc: "Radar and multispectral imaging constellation monitoring climate." },
+    { prefix: "Beidou-3", agency: "CNSA", subtitle: "Global Navigation Satellite", desc: "Orbital positioning and atomic-clock timing network." },
+    { prefix: "HTV Kounotori", agency: "JAXA", subtitle: "Orbital Logistics Module", desc: "Automated cargo spacecraft supporting microgravity experimentation." }
+  ];
 
-months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-missions = list(core_missions)
-current_id = len(missions) + 1
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const tpl = series[i % series.length];
+  const idx = i + 1;
 
-# 3. Generate records until total reaches 600
-series_counters = {p[0]: 1 for p in program_series}
-
-while len(missions) < 600:
-    prefix, agency, subtitle, desc, crew, start_yr, end_yr = random.choice(program_series)
-    num = series_counters[prefix]
-    series_counters[prefix] += 1
-
-    day = random.randint(1, 28)
-    month = random.choice(months)
-    year = random.randint(start_yr, end_yr)
-
-    missions.append({
-        "id": current_id,
-        "name": f"{prefix}-{num:03d}",
-        "agency": agency,
-        "date": f"{day} {month} {year}",
-        "subtitle": subtitle,
-        "description": desc,
-        "crew": crew,
-        "vanguard": (current_id % 25 == 0)  # Marks every 25th milestone entry as Vanguard Tier
-    })
-    current_id += 1
-
-# 4. Write directly to spacecraft.json
-with open("spacecraft.json", "w", encoding="utf-8") as f:
-    json.dump(missions, f, indent=2)
-
-print(f"Successfully generated {len(missions)} records in spacecraft.json!")
+  return {
+    id: idx,
+    name: `${tpl.prefix}-${String(idx).padStart(3, '0')}`,
+    agency: tpl.agency,
+    date: `${(i % 28) + 1} ${months[i % 12]} ${1962 + (i % 63)}`,
+    subtitle: tpl.subtitle,
+    description: tpl.desc,
+    crew: tpl.prefix === "Soyuz MS" ? "3 Cosmonauts" : "Uncrewed",
+    vanguard: idx % 25 === 0
+  };
+}), null, 2));
