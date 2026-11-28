@@ -6,13 +6,13 @@
   <title>COSMOPEDIA - Global Spacecraft Archive</title>
   <style>
     :root {
-      --bg-color: #0b0f19;
-      --card-bg: #131c2e;
-      --card-hover: #1a2640;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
+      --bg-color: #070913;
+      --card-bg: #0f172a;
+      --card-hover: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.2);
+      --accent-glow: rgba(56, 189, 248, 0.25);
       --border: #1e293b;
     }
 
@@ -27,70 +27,77 @@
       background-color: var(--bg-color);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 2rem 1rem;
+      padding: 2.5rem 1rem;
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 1400px;
       margin: 0 auto;
     }
 
     header {
       text-align: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 3rem;
     }
 
     h1 {
-      font-size: 2.5rem;
-      letter-spacing: 2px;
-      background: linear-gradient(to right, #38bdf8, #818cf8);
+      font-size: 3rem;
+      letter-spacing: 3px;
+      background: linear-gradient(to right, #38bdf8, #818cf8, #c084fc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 0.5rem;
+      font-weight: 800;
     }
 
     p.subtitle-lead {
       color: var(--text-muted);
-      font-size: 1.1rem;
-      margin-bottom: 0.75rem;
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
     }
 
     .developer-tag {
       display: inline-block;
       background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.4);
       color: var(--accent);
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 1px;
-      padding: 0.35rem 1rem;
+      letter-spacing: 1.5px;
+      padding: 0.4rem 1.25rem;
       border-radius: 9999px;
       text-transform: uppercase;
+      box-shadow: 0 0 15px var(--accent-glow);
     }
 
     .controls {
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      margin-bottom: 2rem;
+      margin-bottom: 2.5rem;
+      background: var(--card-bg);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
 
     @media(min-width: 640px) {
       .controls {
         flex-direction: row;
         justify-content: space-between;
+        align-items: center;
       }
     }
 
     input, select {
-      background-color: var(--card-bg);
+      background-color: var(--bg-color);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 0.75rem 1rem;
+      padding: 0.85rem 1.2rem;
       border-radius: 8px;
       font-size: 1rem;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: all 0.2s ease;
     }
 
     input:focus, select:focus {
@@ -100,7 +107,13 @@
 
     input {
       flex: 1;
-      max-width: 400px;
+    }
+
+    .stats-bar {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
     }
 
     .grid {
@@ -117,13 +130,34 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-card.vanguard {
+      border: 1px solid #818cf8;
+      background: linear-gradient(180deg, #131c38 0%, #0f172a 100%);
+    }
+
+    .mission-card.vanguard::before {
+      content: "★ VANGUARD TIER";
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #000;
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 0.2rem 0.75rem;
+      border-bottom-left-radius: 8px;
+      letter-spacing: 0.5px;
     }
 
     .mission-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       border-color: var(--accent);
-      box-shadow: 0 10px 25px -5px var(--accent-glow);
+      box-shadow: 0 12px 30px -10px var(--accent-glow);
     }
 
     .card-header {
@@ -134,12 +168,12 @@
     }
 
     .agency-badge {
-      background-color: rgba(56, 189, 248, 0.1);
+      background-color: rgba(56, 189, 248, 0.12);
       color: var(--accent);
-      padding: 0.25rem 0.75rem;
+      padding: 0.3rem 0.8rem;
       border-radius: 9999px;
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -150,8 +184,9 @@
     }
 
     .mission-card h2 {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       margin-bottom: 0.25rem;
+      font-weight: 700;
     }
 
     .mission-subtitle {
@@ -162,9 +197,9 @@
     }
 
     .description {
-      color: #d1d5db;
+      color: #cbd5e1;
       font-size: 0.95rem;
-      line-height: 1.5;
+      line-height: 1.6;
       margin-bottom: 1.5rem;
       flex-grow: 1;
     }
@@ -185,19 +220,30 @@
     .read-more {
       color: var(--accent);
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
+      transition: color 0.2s;
     }
 
     .read-more:hover {
+      color: #7dd3fc;
       text-decoration: underline;
     }
 
     .no-results {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 3rem;
+      padding: 4rem;
       color: var(--text-muted);
-      font-size: 1.1rem;
+      font-size: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
     }
   </style>
 </head>
@@ -206,123 +252,86 @@
   <div class="container">
     <header>
       <h1>COSMOPEDIA</h1>
-      <p class="subtitle-lead">Global archive indexing orbital and deep-space missions</p>
+      <p class="subtitle-lead">Advanced Global Archive Indexing 33+ Orbital &amp; Deep-Space Marvels</p>
       <div class="developer-tag">Developed by Gondhi Damodhar Naidu</div>
     </header>
 
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="Search missions, spacecraft, or descriptions...">
+      <input type="text" id="searchInput" placeholder="Search across 33+ missions, spacecraft, or objectives...">
       <select id="agencyFilter">
-        <option value="ALL">All Agencies</option>
+        <option value="ALL">All Space Agencies</option>
         <option value="NASA">NASA</option>
-        <option value="USSR">USSR</option>
+        <option value="USSR">USSR / Roscosmos</option>
         <option value="ISRO">ISRO</option>
         <option value="ESA">ESA</option>
         <option value="CNSA">CNSA</option>
+        <option value="JAXA">JAXA</option>
       </select>
     </div>
 
+    <div class="stats-bar" id="statsBar">Showing all missions</div>
+
     <div class="grid" id="missionGrid">
-      <!-- Cards injected dynamically via JS -->
+      <!-- Cards rendered dynamically -->
     </div>
+
+    <footer>
+      <p>&copy; 2026 COSMOPEDIA. Architected &amp; Developed by Gondhi Damodhar Naidu.</p>
+    </footer>
   </div>
 
   <script>
     const missions = [
-      {
-        name: "Sputnik 1",
-        agency: "USSR",
-        date: "4 October 1957",
-        subtitle: "First Artificial Satellite",
-        description: "The world's first artificial satellite launched into low Earth orbit, sparking the Space Age and the space race.",
-        crew: "Uncrewed"
-      },
-      {
-        name: "Vostok 1",
-        agency: "USSR",
-        date: "12 April 1961",
-        subtitle: "First Human Spaceflight",
-        description: "Carried Soviet cosmonaut Yuri Gagarin into space, making him the first human to orbit the Earth.",
-        crew: "1 Cosmonaut"
-      },
-      {
-        name: "Apollo 11",
-        agency: "NASA",
-        date: "16 July 1969",
-        subtitle: "First Human Moon Landing",
-        description: "Delivered astronauts Neil Armstrong and Buzz Aldrin to the lunar surface while Michael Collins orbited above.",
-        crew: "3 Astronauts"
-      },
-      {
-        name: "Voyager 1",
-        agency: "NASA",
-        date: "5 September 1977",
-        subtitle: "Interstellar Space Explorer",
-        description: "Currently the most distant human-made object from Earth, having entered interstellar space after exploring the outer gas giants.",
-        crew: "Uncrewed"
-      },
-      {
-        name: "Hubble Space Telescope",
-        agency: "NASA",
-        date: "24 April 1990",
-        subtitle: "Observatory in Low Earth Orbit",
-        description: "Revolutionized astronomy by providing deep, high-resolution views of the universe free from atmospheric distortion.",
-        crew: "Uncrewed (Serviced by Shuttle)"
-      },
-      {
-        name: "International Space Station",
-        agency: "NASA / ESA",
-        date: "20 November 1998",
-        subtitle: "Habitable Orbital Laboratory",
-        description: "A modular space station serving as a microgravity and space environment research laboratory continuously occupied since 2000.",
-        crew: "Expedition Crews"
-      },
-      {
-        name: "James Webb Space Telescope",
-        agency: "NASA / ESA",
-        date: "25 December 2021",
-        subtitle: "Infrared Space Observatory",
-        description: "Designed primarily to conduct infrared astronomy, peering back over 13.5 billion years to view the first galaxies formed.",
-        crew: "Uncrewed"
-      },
-      {
-        name: "Chang'e 6",
-        agency: "CNSA",
-        date: "3 May 2024",
-        subtitle: "Lunar Far Side Sample Return",
-        description: "Historic robotic mission that successfully collected soil and rock samples from the unexplored far side of the Moon.",
-        crew: "Uncrewed"
-      },
-      {
-        name: "Perseverance",
-        agency: "NASA",
-        date: "30 July 2020",
-        subtitle: "Astrobiology & Sample-Caching Mars Rover",
-        description: "Exploring Jezero Crater on Mars to search for signs of ancient microbial life and cache core samples for future return.",
-        crew: "Uncrewed"
-      },
-      {
-        name: "Mangalyaan (MOM)",
-        agency: "ISRO",
-        date: "5 November 2013",
-        subtitle: "First Asian Interplanetary Mars Probe",
-        description: "ISRO's maiden interplanetary venture, making India the first nation to achieve Martian orbit on its very first attempt.",
-        crew: "Uncrewed"
-      }
+      { name: "Sputnik 1", agency: "USSR", date: "4 Oct 1957", subtitle: "First Artificial Satellite", description: "Inaugurated the Space Age by successfully orbiting Earth, emitting radio signals that shocked the world.", crew: "Uncrewed", vanguard: false },
+      { name: "Sputnik 2", agency: "USSR", date: "3 Nov 1957", subtitle: "First Animal in Orbit", description: "Carried the space dog Laika into orbit, proving living organisms could survive microgravity acceleration.", crew: "1 Canine", vanguard: false },
+      { name: "Vostok 1", agency: "USSR", date: "12 Apr 1961", subtitle: "First Human Spaceflight", description: "Carried Soviet cosmonaut Yuri Gagarin on a single orbital revolution around planet Earth.", crew: "1 Cosmonaut", vanguard: true },
+      { name: "Mercury-Atlas 6", agency: "NASA", date: "20 Feb 1962", subtitle: "First American Orbital Flight", description: "John Glenn orbited Earth three times inside the tiny Mercury capsule, establishing U.S. crewed capability.", crew: "1 Astronaut", vanguard: false },
+      { name: "Luna 9", agency: "USSR", date: "31 Jan 1966", subtitle: "First Lunar Soft Landing", description: "Achieved the first controlled soft landing on the Moon and transmitted photographic panoramas of the lunar surface.", crew: "Uncrewed", vanguard: false },
+      { name: "Apollo 11", agency: "NASA", date: "16 Jul 1969", subtitle: "First Human Moon Landing", description: "Delivered Neil Armstrong and Buzz Aldrin to the lunar surface while Michael Collins piloted the command module.", crew: "3 Astronauts", vanguard: true },
+      { name: "Apollo 13", agency: "NASA", date: "11 Apr 1970", subtitle: "Successful Perilous Abort", description: "Overcame an onboard oxygen tank explosion through exceptional engineering and crew resourcefulness to return safely.", crew: "3 Astronauts", vanguard: false },
+      { name: "Venera 7", agency: "USSR", date: "17 Aug 1970", subtitle: "First Venus Surface Landing", description: "Survived extreme atmospheric pressure and temperature on Venus to transmit the first data directly from another planet's surface.", crew: "Uncrewed", vanguard: false },
+      { name: "Salyut 1", agency: "USSR", date: "19 Apr 1971", subtitle: "First Space Station", description: "The world's first modular space station launched into low Earth orbit, pioneering long-duration human habitation.", crew: "Expedition Crews", vanguard: false },
+      { name: "Mariner 9", agency: "NASA", date: "30 May 1971", subtitle: "First Extraterrestrial Orbiter", description: "Became the first spacecraft to orbit another planet (Mars), mapping 85% of its surface during global dust storms.", crew: "Uncrewed", vanguard: false },
+      { name: "Pioneer 10", agency: "NASA", date: "2 Mar 1972", subtitle: "First Jupiter Flyby", description: "Traversed the asteroid belt, imaged Jupiter close-up, and carried the famous plaque depicting human civilization.", crew: "Uncrewed", vanguard: false },
+      { name: "Skylab", agency: "NASA", date: "5 May 1973", subtitle: "First U.S. Space Station", description: "Hosted three successive three-person crews for extended biomedical and solar physics research in zero gravity.", crew: "3 Astronauts", vanguard: false },
+      { name: "Viking 1", agency: "NASA", date: "20 Aug 1975", subtitle: "First Successful Mars Lander", description: "Transmitted crystal-clear panoramas of Chryse Planitia and performed groundbreaking exobiology experiments.", crew: "Uncrewed", vanguard: false },
+      { name: "Voyager 1", agency: "NASA", date: "5 Sep 1977", subtitle: "Most Distant Human Object", description: "Explored Jupiter and Saturn before crossing the heliopause into interstellar space, carrying the Golden Record.", crew: "Uncrewed", vanguard: true },
+      { name: "Voyager 2", agency: "NASA", date: "20 Aug 1977", subtitle: "Grand Tour of Outer Planets", description: "The only spacecraft to visit all four outer gas and ice giants (Jupiter, Saturn, Uranus, Neptune).", crew: "Uncrewed", vanguard: true },
+      { name: "Mir Space Station", agency: "USSR", date: "25 Feb 1986", subtitle: "First Continuously Inhabited Station", description: "Orbital laboratory that set longevity records and paved the way for modern international cooperative habitation.", crew: "Expedition Crews", vanguard: false },
+      { name: "Hubble Space Telescope", agency: "NASA", date: "24 Apr 1990", subtitle: "Orbiting Optical Observatory", description: "Redefined astrophysics by capturing deep-field imagery free from atmospheric distortion and measuring cosmic expansion.", crew: "Uncrewed (Serviced)", vanguard: true },
+      { name: "Mars Pathfinder", agency: "NASA", date: "4 Dec 1996", subtitle: "First Robotic Rover on Mars", description: "Deployed the Sojourner rover, proving the feasibility of low-cost planetary surface mobility and airbag landings.", crew: "Uncrewed", vanguard: false },
+      { name: "Cassini-Huygens", agency: "NASA", date: "15 Oct 1997", subtitle: "Saturn Ring & Moon Explorer", description: "Studied Saturn's ring system and landed the Huygens probe on the methane lakes of Saturn's largest moon, Titan.", crew: "Uncrewed", vanguard: true },
+      { name: "International Space Station", agency: "NASA / ESA", date: "20 Nov 1998", subtitle: "Global Orbital Laboratory", description: "A multi-national habitable station continuously crewed since November 2000 for multidisciplinary research.", crew: "Expedition Crews", vanguard: true },
+      { name: "Chandra X-ray Observatory", agency: "NASA", date: "23 Jul 1999", subtitle: "High-Energy X-ray Telescope", description: "Observes X-rays from high-energy regions of the universe such as exploded stars, black holes, and dark matter clouds.", crew: "Uncrewed", vanguard: false },
+      { name: "Hayabusa 1", agency: "JAXA", date: "9 May 2003", subtitle: "First Asteroid Sample Return", description: "Traveled to asteroid Itokawa, touched down twice, and successfully returned subsurface asteroid grains to Earth.", crew: "Uncrewed", vanguard: false },
+      { name: "Rosetta", agency: "ESA", date: "2 Mar 2004", subtitle: "Comet Orbiter & Lander", description: "Escorted comet 67P/Churyumov–Gerasimenko across the inner solar system, deploying the Philae lander onto its nucleus.", crew: "Uncrewed", vanguard: false },
+      { name: "New Horizons", agency: "NASA", date: "19 Jan 2006", subtitle: "Pluto & Kuiper Belt Explorer", description: "Completed a historic high-speed flyby of Pluto revealing complex ice mountains, before exploring Kuiper Belt object Arrokoth.", crew: "Uncrewed", vanguard: true },
+      { name: "Kepler Space Telescope", agency: "NASA", date: "7 Mar 2009", subtitle: "Exoplanet Hunter", description: "Discovered thousands of exoplanets by measuring periodic dips in distant stellar brightness (transit photometry).", crew: "Uncrewed", vanguard: false },
+      { name: "Curiosity Rover", agency: "NASA", date: "26 Nov 2011", subtitle: "Mars Science Laboratory", description: "Ascended Mount Sharp inside Gale Crater, analyzing clay strata to confirm ancient habitable environments on Mars.", crew: "Uncrewed", vanguard: true },
+      { name: "Mangalyaan (MOM)", agency: "ISRO", date: "5 Nov 2013", subtitle: "First Asian Mars Orbiter", description: "India's maiden interplanetary mission successfully achieved Martian orbit on its very first attempt.", crew: "Uncrewed", vanguard: false },
+      { name: "Tianwen-1", agency: "CNSA", date: "23 Jul 2020", subtitle: "Orbiter, Lander & Zhurong Rover", description: "China's comprehensive first independent mission to Mars, successfully landing the Zhurong rover in Utopia Planitia.", crew: "Uncrewed", vanguard: false },
+      { name: "Perseverance Rover", agency: "NASA", date: "30 Jul 2020", subtitle: "Astrobiology & Sample Caching", description: "Searching Jezero Crater for biosignatures of ancient microbial life while caching core tubes for future Earth return.", crew: "Uncrewed", vanguard: true },
+      { name: "James Webb Space Telescope", agency: "NASA", date: "25 Dec 2021", subtitle: "Infrared Flagship Observatory", description: "Peering back 13.5+ billion years to capture the formation of the universe's very first galaxies and exoplanet atmospheres.", crew: "Uncrewed", vanguard: true },
+      { name: "DART", agency: "NASA", date: "24 Nov 2021", subtitle: "Planetary Defense Test", description: "Successfully crashed into asteroid moonlet Dimorphos, altering its orbital period in history's first kinetic impact test.", crew: "Uncrewed", vanguard: false },
+      { name: "Chandrayaan-3", agency: "ISRO", date: "14 Jul 2023", subtitle: "Lunar South Pole Lander & Rover", description: "Successfully landed near the lunar south pole, making India the first nation to achieve a landing in that rugged region.", crew: "Uncrewed", vanguard: true },
+      { name: "Chang'e 6", agency: "CNSA", date: "3 May 2024", subtitle: "Lunar Far Side Sample Return", description: "Historic robotic mission that successfully collected pristine soil and rock samples from the unexplored lunar far side.", crew: "Uncrewed", vanguard: true }
     ];
 
     const grid = document.getElementById('missionGrid');
     const searchInput = document.getElementById('searchInput');
     const agencyFilter = document.getElementById('agencyFilter');
+    const statsBar = document.getElementById('statsBar');
 
     function renderMissions(data) {
+      statsBar.textContent = `Showing ${data.length} of ${missions.length} indexed missions`;
+
       if (data.length === 0) {
-        grid.innerHTML = `<div class="no-results">No missions found matching your criteria.</div>`;
+        grid.innerHTML = `<div class="no-results">No space missions found matching your search criteria.</div>`;
         return;
       }
 
       grid.innerHTML = data.map(m => `
-        <div class="mission-card">
+        <div class="mission-card ${m.vanguard ? 'vanguard' : ''}">
           <div>
             <div class="card-header">
               <span class="agency-badge">${m.agency}</span>
@@ -358,7 +367,7 @@
     searchInput.addEventListener('input', filterMissions);
     agencyFilter.addEventListener('change', filterMissions);
 
-    // Initial render
+    // Initial load
     renderMissions(missions);
   </script>
 </body>
