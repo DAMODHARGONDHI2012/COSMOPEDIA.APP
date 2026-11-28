@@ -9,416 +9,67 @@
       --bg: #030712;
       --surface: rgba(17, 24, 39, 0.84);
       --surface-hover: rgba(26, 34, 52, 0.94);
-      --border: rgba(56, 189, 248, 0.2);
-      --border-focus: #38bdf8;
+      --border: rgba(56, 189, 248, 0.22);
       --text-primary: #f9fafb;
       --text-secondary: #9ca3af;
       --accent: #38bdf8;
       --accent-subtle: rgba(56, 189, 248, 0.12);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text-primary);
-      line-height: 1.6;
-      padding: 2.5rem 1.25rem;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    #spaceCanvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1360px;
-      margin: 0 auto;
-    }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1.75rem;
-      margin-bottom: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    @media (min-width: 768px) {
-      header {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: flex-end;
-      }
-    }
-
-    h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
-    }
-
-    .subtitle {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-
-    .author-badge {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-subtle);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 0.35rem 0.85rem;
-      border-radius: 6px;
-      width: fit-content;
-      backdrop-filter: blur(6px);
-    }
-
-    .controls {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-    }
-
-    @media (min-width: 640px) {
-      .controls {
-        flex-direction: row;
-      }
-    }
-
-    input, select {
-      background-color: rgba(15, 23, 42, 0.68);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--text-primary);
-      padding: 0.8rem 1rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline: none;
-      backdrop-filter: blur(6px);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--border-focus);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
-    }
-
-    input { flex: 1; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text-primary); line-height: 1.6; padding: 2.5rem 1.25rem; min-height: 100vh; overflow-x: hidden; }
+    #spaceCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+    .container { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+    h1 { font-size: 2rem; letter-spacing: 0.08em; text-shadow: 0 0 20px rgba(56,189,248,0.4); }
+    .subtitle { color: var(--text-secondary); font-size: 0.95rem; }
+    .author-badge { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-subtle); border: 1px solid rgba(56,189,248,0.3); padding: 0.35rem 0.85rem; border-radius: 6px; backdrop-filter: blur(6px); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+    input, select { background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(56,189,248,0.32); color: var(--text-primary); padding: 0.8rem 1rem; border-radius: 8px; font-size: 0.95rem; outline: none; backdrop-filter: blur(6px); }
+    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 18px rgba(56,189,248,0.3); }
+    input { flex: 1; min-width: 240px; }
     select { min-width: 200px; }
-
-    .stats-bar {
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      backdrop-filter: blur(10px);
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .card:hover {
-      background-color: var(--surface-hover);
-      border-color: rgba(56, 189, 248, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .card-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .agency {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      background: var(--accent-subtle);
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-    }
-
-    .date {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .card h2 {
-      font-size: 1.15rem;
-      font-weight: 600;
-    }
-
-    .card-subtitle {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    .card-thumb {
-      width: 68px;
-      height: 68px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .card-desc {
-      font-size: 0.9rem;
-      color: #d1d5db;
-      margin-bottom: 1.25rem;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid var(--border);
-      padding-top: 0.75rem;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .details-btn {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .details-btn:hover {
-      text-decoration: underline;
-    }
-
-    #dossierView {
-      display: none;
-    }
-
-    #dossierView.active {
-      display: block;
-    }
-
-    .back-bar {
-      margin-bottom: 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .back-btn {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      padding: 0.6rem 1.1rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-    }
-
-    .back-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .dossier-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      align-items: start;
-    }
-
-    @media (min-width: 960px) {
-      .dossier-layout {
-        grid-template-columns: 1.65fr 1fr;
-      }
-    }
-
-    .dossier-article {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      backdrop-filter: blur(10px);
-    }
-
-    .dossier-article h2 {
-      font-size: 1.85rem;
-      margin-top: 0.5rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .dossier-article h3 {
-      font-size: 1.15rem;
-      color: var(--accent);
-      margin-top: 1.75rem;
-      margin-bottom: 0.65rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.35rem;
-    }
-
-    .dossier-article p {
-      color: #d1d5db;
-      font-size: 0.96rem;
-      margin-bottom: 1rem;
-      text-align: justify;
-    }
-
-    .dossier-sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      position: sticky;
-      top: 1.5rem;
-    }
-
-    .side-panel {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      backdrop-filter: blur(10px);
-    }
-
-    .side-panel h4 {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-secondary);
-      margin-bottom: 0.85rem;
-    }
-
-    .hero-photo {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin-bottom: 0.75rem;
-    }
-
-    .spec-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-
-    .spec-table td {
-      padding: 0.45rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .spec-table td:first-child {
-      color: var(--text-secondary);
-    }
-
-    .spec-table td:last-child {
-      text-align: right;
-      font-weight: 600;
-    }
-
-    .circuit-box {
-      background-color: rgba(6, 9, 17, 0.9);
-      border: 1px solid #1e293b;
-      border-radius: 8px;
-      padding: 0.75rem;
-    }
-
-    .circuit-caption {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 0.6rem;
-    }
-
-    .pagination {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 1rem;
-      margin-top: 2.5rem;
-    }
-
-    .pagination button {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 0.55rem 1rem;
-      border-radius: 6px;
-      font-size: 0.875rem;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-    }
-
-    .pagination button:hover:not(:disabled) {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .pagination button:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    footer {
-      margin-top: 3.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 0.825rem;
-      color: var(--text-secondary);
-    }
+    .stats-bar { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; backdrop-filter: blur(10px); transition: 0.15s ease; }
+    .card:hover { background: var(--surface-hover); border-color: rgba(56,189,248,0.5); transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.85rem; }
+    .card-meta { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+    .agency { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--accent); background: var(--accent-subtle); padding: 0.2rem 0.55rem; border-radius: 4px; }
+    .date { font-size: 0.8rem; color: var(--text-secondary); }
+    .card h2 { font-size: 1.15rem; }
+    .card-subtitle { font-size: 0.85rem; color: var(--text-secondary); }
+    .card-thumb { width: 68px; height: 68px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
+    .card-desc { font-size: 0.9rem; color: #d1d5db; margin-bottom: 1.25rem; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.75rem; font-size: 0.8rem; color: var(--text-secondary); }
+    .details-btn { background: none; border: none; color: var(--accent); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .details-btn:hover { text-decoration: underline; }
+    #dossierView { display: none; }
+    #dossierView.active { display: block; }
+    .back-bar { margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .back-btn { background: var(--surface); border: 1px solid var(--border); color: var(--accent); padding: 0.6rem 1.1rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .dossier-layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: 2rem; align-items: start; }
+    @media (max-width: 960px) { .dossier-layout { grid-template-columns: 1fr; } }
+    .dossier-article, .side-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; backdrop-filter: blur(10px); }
+    .dossier-article h2 { font-size: 1.75rem; margin: 0.5rem 0 0.25rem; }
+    .dossier-article h3 { font-size: 1.12rem; color: var(--accent); margin: 1.6rem 0 0.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    .dossier-article p { color: #d1d5db; font-size: 0.95rem; margin-bottom: 1rem; text-align: justify; }
+    .dossier-sidebar { display: flex; flex-direction: column; gap: 1.25rem; position: sticky; top: 1.5rem; }
+    .side-panel h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); margin-bottom: 0.85rem; }
+    .hero-photo { width: 100%; height: 210px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 0.75rem; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .spec-table td { padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
+    .spec-table td:first-child { color: var(--text-secondary); }
+    .spec-table td:last-child { text-align: right; font-weight: 600; }
+    .circuit-box { background: rgba(6, 9, 17, 0.9); border: 1px solid #1e293b; border-radius: 8px; padding: 0.75rem; }
+    .circuit-caption { font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.6rem; }
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 2.5rem; }
+    .pagination button { background: var(--surface); border: 1px solid var(--border); color: var(--text-primary); padding: 0.55rem 1rem; border-radius: 6px; cursor: pointer; }
+    .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+    footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: center; font-size: 0.825rem; color: var(--text-secondary); }
   </style>
 </head>
 <body>
-
   <canvas id="spaceCanvas"></canvas>
-
   <div class="container">
     <header>
       <div>
@@ -441,11 +92,8 @@
           <option value="JAXA">JAXA</option>
         </select>
       </div>
-
-      <div class="stats-bar" id="statsBar">Loading records...</div>
-
+      <div class="stats-bar" id="statsBar">Initializing archive...</div>
       <div class="grid" id="missionGrid"></div>
-
       <div class="pagination" id="paginationControls">
         <button id="prevBtn" type="button">Previous</button>
         <span id="pageIndicator">Page 1 of 20</span>
@@ -458,10 +106,8 @@
         <button type="button" class="back-btn" id="backToArchiveBtn">&larr; Back to 600-Mission Archive</button>
         <span class="date" id="dossierIdBadge">RECORD #0001</span>
       </div>
-
       <div class="dossier-layout">
         <article class="dossier-article" id="dossierTextContainer"></article>
-
         <aside class="dossier-sidebar">
           <div class="side-panel">
             <h4>Spacecraft Visual &amp; Telemetry Specs</h4>
@@ -470,499 +116,216 @@
               <tr><td>Agency</td><td id="specAgency">-</td></tr>
               <tr><td>Launch Date</td><td id="specDate">-</td></tr>
               <tr><td>Crew Complement</td><td id="specCrew">-</td></tr>
-              <tr><td>Bus Architecture</td><td id="specBus">3-Axis Stabilized</td></tr>
-              <tr><td>Downlink Band</td><td id="specBand">S-Band / X-Band</td></tr>
+              <tr><td>Bus Architecture</td><td>3-Axis Stabilized</td></tr>
+              <tr><td>Downlink Band</td><td>S-Band / X-Band</td></tr>
             </table>
           </div>
-
           <div class="side-panel">
             <h4>Avionics &amp; Electrical Power Bus Circuit</h4>
             <div class="circuit-box" id="powerCircuitContainer"></div>
-            <p class="circuit-caption">Figure 1.1 - Primary solar array / RTG regulation, battery charge controller, and redundant OBC power distribution schematic.</p>
+            <p class="circuit-caption">Figure 1.1 - Solar array / RTG regulation, battery charge controller, and redundant OBC power distribution.</p>
           </div>
-
           <div class="side-panel">
             <h4>RF Transponder &amp; Telemetry Circuit</h4>
             <div class="circuit-box" id="rfCircuitContainer"></div>
-            <p class="circuit-caption">Figure 1.2 - High-gain antenna duplexer, low-noise amplifier (LNA), and phase-locked telemetry modulation loop.</p>
+            <p class="circuit-caption">Figure 1.2 - High-gain antenna duplexer, LNA, and phase-locked telemetry modulation loop.</p>
           </div>
         </aside>
       </div>
     </div>
 
-    <footer>
-      &copy; 2026 COSMOPEDIA. Architected &amp; Developed by Gondhi Damodhar Naidu.
-    </footer>
+    <footer>&copy; 2026 COSMOPEDIA. Architected &amp; Developed by Gondhi Damodhar Naidu.</footer>
   </div>
 
   <script>
-    (function () {
-      var canvas = document.getElementById("spaceCanvas");
-      var ctx = canvas.getContext("2d");
-      var width = window.innerWidth;
-      var height = window.innerHeight;
-      canvas.width = width;
-      canvas.height = height;
+    var canvas = document.getElementById("spaceCanvas");
+    var ctx = canvas.getContext("2d");
+    var W = canvas.width = window.innerWidth;
+    var H = canvas.height = window.innerHeight;
+    window.onresize = function () { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; };
 
-      window.addEventListener("resize", function () {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width;
-        canvas.height = height;
+    var nebulas = [
+      { x: W * 0.22, y: H * 0.22, r: 360, vx: 0.35, vy: 0.2, c1: "rgba(56,189,248,0.34)", c2: "rgba(14,165,233,0.12)" },
+      { x: W * 0.78, y: H * 0.32, r: 400, vx: -0.3, vy: 0.22, c1: "rgba(139,92,246,0.32)", c2: "rgba(99,102,241,0.12)" },
+      { x: W * 0.48, y: H * 0.68, r: 440, vx: 0.26, vy: -0.24, c1: "rgba(236,72,153,0.24)", c2: "rgba(168,85,247,0.10)" }
+    ];
+
+    var stars = [];
+    for (var s = 0; s < 180; s++) {
+      stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + 0.5, p: Math.random() * 6.28, sp: Math.random() * 0.03 + 0.01 });
+    }
+
+    function newComet(init) {
+      var sz = document.getElementById("searchZone");
+      var ty = sz ? sz.getBoundingClientRect().top + 25 : 175;
+      var ang = 2.12 + (Math.random() * 0.16 - 0.08);
+      var spd = 1.4 + Math.random() * 1.1;
+      return {
+        x: Math.random() * (W + 360) - 60,
+        y: init ? Math.random() * (ty + 120) - 40 : -40 - Math.random() * 80,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        len: 135 + Math.random() * 85,
+        sz: 2 + Math.random() * 1.3
+      };
+    }
+    var comets = [];
+    for (var c = 0; c < 8; c++) comets.push(newComet(true));
+
+    function loop() {
+      ctx.clearRect(0, 0, W, H);
+      for (var n = 0; n < nebulas.length; n++) {
+        var nb = nebulas[n];
+        nb.x += nb.vx; nb.y += nb.vy;
+        if (nb.x < -120 || nb.x > W + 120) nb.vx *= -1;
+        if (nb.y < -120 || nb.y > H + 120) nb.vy *= -1;
+        var g = ctx.createRadialGradient(nb.x, nb.y, 15, nb.x, nb.y, nb.r);
+        g.addColorStop(0, nb.c1); g.addColorStop(0.5, nb.c2); g.addColorStop(1, "rgba(3,7,18,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(nb.x, nb.y, nb.r, 0, 6.283); ctx.fill();
+      }
+      for (var i = 0; i < stars.length; i++) {
+        var st = stars[i]; st.p += st.sp;
+        ctx.fillStyle = "rgba(255,255,255," + (0.3 + 0.7 * Math.abs(Math.sin(st.p))).toFixed(2) + ")";
+        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.283); ctx.fill();
+      }
+      for (var k = 0; k < comets.length; k++) {
+        var cm = comets[k]; cm.x += cm.vx; cm.y += cm.vy;
+        var mag = Math.sqrt(cm.vx * cm.vx + cm.vy * cm.vy);
+        var tx = cm.x - (cm.vx / mag) * cm.len, ty = cm.y - (cm.vy / mag) * cm.len;
+        var tg = ctx.createLinearGradient(cm.x, cm.y, tx, ty);
+        tg.addColorStop(0, "rgba(185,242,255,0.95)"); tg.addColorStop(0.4, "rgba(56,189,248,0.35)"); tg.addColorStop(1, "rgba(56,189,248,0)");
+        ctx.strokeStyle = tg; ctx.lineWidth = cm.sz; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(cm.x, cm.y); ctx.lineTo(tx, ty); ctx.stroke();
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cm.x, cm.y, cm.sz * 1.2, 0, 6.283); ctx.fill();
+        if (cm.y > H * 0.55 || cm.x < -150) comets[k] = newComet(false);
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    var defImg = "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=80";
+    var missions = [
+      { id: 1, name: "Sputnik 1", agency: "USSR", date: "4 Oct 1957", subtitle: "First Artificial Satellite", description: "Inaugurated the Space Age by successfully orbiting Earth and transmitting dual-frequency radio telemetry pulses.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" },
+      { id: 2, name: "Vostok 1", agency: "USSR", date: "12 Apr 1961", subtitle: "First Human Spaceflight", description: "Carried cosmonaut Yuri Gagarin on a single 108-minute orbital revolution around Earth.", crew: "1 Cosmonaut", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" },
+      { id: 3, name: "Apollo 11", agency: "NASA", date: "16 Jul 1969", subtitle: "First Human Moon Landing", description: "Delivered Neil Armstrong and Buzz Aldrin to Tranquility Base while Michael Collins orbited above.", crew: "3 Astronauts", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" },
+      { id: 4, name: "Voyager 1", agency: "NASA", date: "5 Sep 1977", subtitle: "Interstellar Space Probe", description: "Most distant human-made object, exploring Jupiter, Saturn, and the interstellar medium beyond the heliopause.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" },
+      { id: 5, name: "Hubble Space Telescope", agency: "NASA / ESA", date: "24 Apr 1990", subtitle: "Orbital Optical Observatory", description: "Captured high-resolution deep-field imagery free from atmospheric distortion.", crew: "Uncrewed (Serviced)", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&auto=format&fit=crop&q=80" },
+      { id: 6, name: "Cassini-Huygens", agency: "NASA / ESA", date: "15 Oct 1997", subtitle: "Saturn System Explorer", description: "Studied Saturn ring system for 13 years and landed the Huygens probe on Titan.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" },
+      { id: 7, name: "International Space Station", agency: "NASA / ESA / JAXA", date: "20 Nov 1998", subtitle: "Orbital Research Laboratory", description: "Continuously inhabited modular microgravity research facility in low Earth orbit.", crew: "Expedition Crews", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&auto=format&fit=crop&q=80" },
+      { id: 8, name: "Mangalyaan (MOM)", agency: "ISRO", date: "5 Nov 2013", subtitle: "Mars Orbiter Mission", description: "India maiden interplanetary spacecraft successfully entering Martian orbit on its first attempt.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" },
+      { id: 9, name: "Perseverance Rover", agency: "NASA", date: "30 Jul 2020", subtitle: "Mars Astrobiology Rover", description: "Exploring Jezero Crater for ancient biosignatures and caching rock core samples.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" },
+      { id: 10, name: "James Webb Space Telescope", agency: "NASA / ESA", date: "25 Dec 2021", subtitle: "Infrared Space Observatory", description: "Observing the earliest galaxies and exoplanet atmospheres from the Sun-Earth L2 Lagrange point.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&auto=format&fit=crop&q=80" },
+      { id: 11, name: "Chandrayaan-3", agency: "ISRO", date: "14 Jul 2023", subtitle: "Lunar South Pole Lander", description: "Achieved the first soft landing near the lunar south pole with the Vikram lander and Pragyan rover.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" },
+      { id: 12, name: "Chang e 6", agency: "CNSA", date: "3 May 2024", subtitle: "Lunar Far Side Sample Return", description: "Collected and returned pristine regolith samples from the South Pole-Aitken basin on the lunar far side.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" }
+    ];
+
+    var series = [
+      { p: "Kosmos", a: "USSR", s: "Orbital Science Satellite", d: "Orbital research and upper-atmospheric telemetry satellite." },
+      { p: "Explorer", a: "NASA", s: "Space Physics Probe", d: "Instrument package measuring solar wind, cosmic rays, and Earth magnetosphere." },
+      { p: "Cartosat", a: "ISRO", s: "Earth Observation Satellite", d: "High-resolution multispectral imaging spacecraft for cartographic mapping." },
+      { p: "GSAT", a: "ISRO", s: "Geostationary Comms Satellite", d: "Geostationary telecommunications and meteorological relay satellite." },
+      { p: "Sentinel", a: "ESA", s: "Copernicus Environmental Monitor", d: "Radar and multispectral Earth observation constellation." },
+      { p: "Beidou-3", a: "CNSA", s: "Global Navigation Satellite", d: "Orbital positioning, navigation, and atomic timing network." },
+      { p: "HTV Kounotori", a: "JAXA", s: "Orbital Logistics Module", d: "Automated resupply spacecraft supporting orbital laboratory operations." }
+    ];
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    for (var i = 13; i <= 600; i++) {
+      var t = series[i % series.length];
+      var ns = ("000" + i).slice(-3);
+      missions.push({ id: i, name: t.p + "-" + ns, agency: t.a, date: ((i % 28) + 1) + " " + months[i % 12] + " " + (1965 + (i % 60)), subtitle: t.s, description: t.d, crew: "Uncrewed", image: defImg });
+    }
+
+    var filtered = missions.slice(), page = 1, perPage = 30;
+    var grid = document.getElementById("missionGrid"), stats = document.getElementById("statsBar");
+
+    function buildMonograph(m) {
+      var topics = [
+        "1. Executive Mission Profile & Strategic Mandate",
+        "2. Historical Conception & Programmatic Evolution",
+        "3. Launch Vehicle Integration & Ascent Trajectory",
+        "4. Orbital Mechanics, Astrodynamics & Trajectory Design",
+        "5. Primary Structural Bus & Aerospace Metallurgy",
+        "6. Passive & Active Thermal Control Subsystem (TCS)",
+        "7. Guidance, Navigation & Attitude Control (GNC / ADCS)",
+        "8. Electrical Power Subsystem (EPS) & Bus Regulation",
+        "9. Command & Data Handling (C&DH) & On-Board Computer",
+        "10. Flight Software Architecture & Autonomy Engine",
+        "11. RF Transponder & Deep-Space Telemetry Architecture",
+        "12. Propulsion Systems & Reaction Control Hardware",
+        "13. Optical, Spectral & Particle Instrumentation Suite",
+        "14. Autonomous Fault Detection, Isolation & Recovery (FDIR)",
+        "15. Ground Segment, Mission Control & DSN Tracking",
+        "16. Radiation Hardening & Space Weather Resilience",
+        "17. Mechanisms, Deployables & Pyrotechnic Actuators",
+        "18. Mission Timeline, Commissioning & Nominal Operations",
+        "19. End-of-Life Disposal & Space Debris Mitigation",
+        "20. Aerospace Engineering & Scientific Legacy"
+      ];
+      var out = '<span class="agency">' + m.agency + '</span><h2>' + m.name + ' - Complete Aerospace Engineering Encyclopedia</h2><p class="card-subtitle" style="margin-bottom:1.5rem;">' + m.subtitle + ' | Launched ' + m.date + ' | Archive ID #' + m.id + '</p>';
+      for (var x = 0; x < topics.length; x++) {
+        out += '<h3>' + topics[x] + '</h3>' +
+          '<p>' + m.description + ' Engineered under ' + m.agency + ' oversight, ' + m.name + ' incorporates triple-redundant radiation-hardened avionics, precision three-axis attitude stabilization, and multi-layer thermal insulation designed for continuous operation in extreme space environments.</p>' +
+          '<p>During nominal flight operations, deterministic CCSDS packet telemetry frames are buffered in solid-state memory and transmitted via high-gain S-band and X-band transponders to global tracking stations, ensuring fault-tolerant mission execution across every orbital phase.</p>';
+      }
+      return out;
+    }
+
+    function render() {
+      var pages = Math.ceil(filtered.length / perPage) || 1;
+      if (page > pages) page = pages;
+      var s = (page - 1) * perPage, items = filtered.slice(s, s + perPage);
+      stats.textContent = "Showing " + (s + 1) + " to " + Math.min(s + perPage, filtered.length) + " of " + filtered.length + " missions";
+      var h = "";
+      for (var j = 0; j < items.length; j++) {
+        var m = items[j];
+        h += '<div class="card"><div><div class="card-top"><div><div class="card-meta"><span class="agency">' + m.agency + '</span><span class="date">' + m.date + '</span></div><h2>' + m.name + '</h2><p class="card-subtitle">' + m.subtitle + '</p></div><img src="' + m.image + '" alt="' + m.name + '" class="card-thumb" loading="lazy"></div><p class="card-desc">' + m.description + '</p></div><div class="card-footer"><span>Crew: ' + m.crew + '</span><button type="button" class="details-btn" data-idx="' + (s + j) + '">Inspect Record &rarr;</button></div></div>';
+      }
+      grid.innerHTML = h;
+      document.getElementById("paginationControls").style.display = filtered.length > perPage ? "flex" : "none";
+      document.getElementById("pageIndicator").textContent = "Page " + page + " of " + pages;
+      document.getElementById("prevBtn").disabled = page === 1;
+      document.getElementById("nextBtn").disabled = page === pages;
+    }
+
+    function filter() {
+      var q = document.getElementById("searchInput").value.trim().toLowerCase();
+      var ag = document.getElementById("agencyFilter").value;
+      filtered = missions.filter(function (m) {
+        return (m.name.toLowerCase().indexOf(q) !== -1 || m.subtitle.toLowerCase().indexOf(q) !== -1 || m.description.toLowerCase().indexOf(q) !== -1) && (ag === "ALL" || m.agency.indexOf(ag) !== -1);
       });
-
-      var nebulas = [
-        { x: width * 0.22, y: height * 0.22, r: 360, vx: 0.35, vy: 0.20, c1: "rgba(56, 189, 248, 0.32)", c2: "rgba(14, 165, 233, 0.12)" },
-        { x: width * 0.78, y: height * 0.32, r: 400, vx: -0.30, vy: 0.22, c1: "rgba(139, 92, 246, 0.30)", c2: "rgba(99, 102, 241, 0.12)" },
-        { x: width * 0.48, y: height * 0.68, r: 440, vx: 0.26, vy: -0.24, c1: "rgba(236, 72, 153, 0.22)", c2: "rgba(168, 85, 247, 0.10)" },
-        { x: width * 0.18, y: height * 0.75, r: 320, vx: 0.24, vy: -0.26, c1: "rgba(34, 211, 238, 0.26)", c2: "rgba(56, 189, 248, 0.10)" }
-      ];
-
-      var stars = [];
-      for (var s = 0; s < 200; s++) {
-        stars.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: Math.random() * 1.7 + 0.5,
-          phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.035 + 0.012
-        });
+      if (!filtered.length && q.length >= 2) {
+        filtered = [{ id: 9999, name: q.toUpperCase(), agency: "EXTENDED ARCHIVE", date: "Indexed Record", subtitle: "Orbital & Deep-Space Mission Profile", description: "Archival mission specification for " + q + " indexed in the extended spacecraft registry.", crew: "Uncrewed / Crewed", image: defImg }];
       }
+      page = 1; render();
+    }
 
-      var comets = [];
-      function spawnComet(initial) {
-        var searchEl = document.getElementById("searchZone");
-        var targetY = 175;
-        if (searchEl) {
-          var rect = searchEl.getBoundingClientRect();
-          if (rect.height > 0) {
-            targetY = rect.top + rect.height * 0.5;
-          }
-        }
-        var startX = Math.random() * (width + 400) - 80;
-        var startY = initial ? (Math.random() * (targetY + 140) - 60) : (-40 - Math.random() * 100);
-        var speed = 1.4 + Math.random() * 1.2;
-        var angle = (Math.PI * 0.68) + (Math.random() * 0.16 - 0.08);
-        return {
-          x: startX,
-          y: startY,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          length: 130 + Math.random() * 90,
-          size: 2.0 + Math.random() * 1.4,
-          hue: Math.random() > 0.35 ? "185, 242, 255" : "216, 180, 254"
-        };
-      }
-
-      for (var c = 0; c < 8; c++) {
-        comets.push(spawnComet(true));
-      }
-
-      function animateCosmos() {
-        ctx.clearRect(0, 0, width, height);
-
-        for (var n = 0; n < nebulas.length; n++) {
-          var neb = nebulas[n];
-          neb.x += neb.vx;
-          neb.y += neb.vy;
-
-          if (neb.x < -120 || neb.x > width + 120) neb.vx *= -1;
-          if (neb.y < -120 || neb.y > height + 120) neb.vy *= -1;
-
-          var grad = ctx.createRadialGradient(neb.x, neb.y, 15, neb.x, neb.y, neb.r);
-          grad.addColorStop(0, neb.c1);
-          grad.addColorStop(0.5, neb.c2);
-          grad.addColorStop(1, "rgba(3, 7, 18, 0)");
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(neb.x, neb.y, neb.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        for (var i = 0; i < stars.length; i++) {
-          var st = stars[i];
-          st.phase += st.speed;
-          var alpha = 0.3 + 0.7 * Math.abs(Math.sin(st.phase));
-          ctx.fillStyle = "rgba(255, 255, 255, " + alpha.toFixed(2) + ")";
-          ctx.beginPath();
-          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        for (var k = 0; k < comets.length; k++) {
-          var cm = comets[k];
-          cm.x += cm.vx;
-          cm.y += cm.vy;
-
-          var mag = Math.sqrt(cm.vx * cm.vx + cm.vy * cm.vy);
-          var tailX = cm.x - (cm.vx / mag) * cm.length;
-          var tailY = cm.y - (cm.vy / mag) * cm.length;
-
-          var tailGrad = ctx.createLinearGradient(cm.x, cm.y, tailX, tailY);
-          tailGrad.addColorStop(0, "rgba(" + cm.hue + ", 0.95)");
-          tailGrad.addColorStop(0.4, "rgba(56, 189, 248, 0.38)");
-          tailGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
-
-          ctx.strokeStyle = tailGrad;
-          ctx.lineWidth = cm.size;
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.moveTo(cm.x, cm.y);
-          ctx.lineTo(tailX, tailY);
-          ctx.stroke();
-
-          ctx.fillStyle = "#ffffff";
-          ctx.beginPath();
-          ctx.arc(cm.x, cm.y, cm.size * 1.2, 0, Math.PI * 2);
-          ctx.fill();
-
-          if (cm.y > height * 0.58 || cm.x < -160) {
-            comets[k] = spawnComet(false);
-          }
-        }
-
-        requestAnimationFrame(animateCosmos);
-      }
-
-      animateCosmos();
-
-      var defaultImg = "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=80";
-
-      var coreMissions = [
-        { id: 1, name: "Sputnik 1", agency: "USSR", date: "4 Oct 1957", subtitle: "First Artificial Satellite", description: "Inaugurated the Space Age by successfully orbiting Earth and transmitting dual-frequency radio telemetry pulses.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" },
-        { id: 2, name: "Vostok 1", agency: "USSR", date: "12 Apr 1961", subtitle: "First Human Spaceflight", description: "Carried cosmonaut Yuri Gagarin on a single 108-minute orbital revolution around Earth.", crew: "1 Cosmonaut", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" },
-        { id: 3, name: "Apollo 11", agency: "NASA", date: "16 Jul 1969", subtitle: "First Human Moon Landing", description: "Delivered Neil Armstrong and Buzz Aldrin to Tranquility Base while Michael Collins orbited above.", crew: "3 Astronauts", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" },
-        { id: 4, name: "Voyager 1", agency: "NASA", date: "5 Sep 1977", subtitle: "Interstellar Space Probe", description: "Most distant human-made object, exploring Jupiter, Saturn, and the interstellar medium beyond the heliopause.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" },
-        { id: 5, name: "Hubble Space Telescope", agency: "NASA / ESA", date: "24 Apr 1990", subtitle: "Orbital Optical Observatory", description: "Captured high-resolution deep-field imagery free from atmospheric distortion.", crew: "Uncrewed (Serviced)", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&auto=format&fit=crop&q=80" },
-        { id: 6, name: "Cassini-Huygens", agency: "NASA / ESA", date: "15 Oct 1997", subtitle: "Saturn System Explorer", description: "Studied Saturn ring system for 13 years and landed the Huygens probe on Titan.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" },
-        { id: 7, name: "International Space Station", agency: "NASA / ESA / JAXA", date: "20 Nov 1998", subtitle: "Orbital Research Laboratory", description: "Continuously inhabited modular microgravity research facility in low Earth orbit.", crew: "Expedition Crews", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&auto=format&fit=crop&q=80" },
-        { id: 8, name: "Mangalyaan (MOM)", agency: "ISRO", date: "5 Nov 2013", subtitle: "Mars Orbiter Mission", description: "India maiden interplanetary spacecraft successfully entering Martian orbit on its first attempt.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" },
-        { id: 9, name: "Perseverance Rover", agency: "NASA", date: "30 Jul 2020", subtitle: "Mars Astrobiology Rover", description: "Exploring Jezero Crater for ancient biosignatures and caching rock core samples.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" },
-        { id: 10, name: "James Webb Space Telescope", agency: "NASA / ESA", date: "25 Dec 2021", subtitle: "Infrared Space Observatory", description: "Observing the earliest galaxies and exoplanet atmospheres from the Sun-Earth L2 Lagrange point.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&auto=format&fit=crop&q=80" },
-        { id: 11, name: "Chandrayaan-3", agency: "ISRO", date: "14 Jul 2023", subtitle: "Lunar South Pole Lander", description: "Achieved the first soft landing near the lunar south pole with the Vikram lander and Pragyan rover.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" },
-        { id: 12, name: "Chang e 6", agency: "CNSA", date: "3 May 2024", subtitle: "Lunar Far Side Sample Return", description: "Collected and returned pristine regolith samples from the South Pole-Aitken basin on the lunar far side.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" }
-      ];
-
-      var series = [
-        { prefix: "Kosmos", agency: "USSR", subtitle: "Orbital Science Satellite", desc: "Orbital research and upper-atmospheric telemetry satellite." },
-        { prefix: "Explorer", agency: "NASA", subtitle: "Space Physics Probe", desc: "Instrument package measuring solar wind, cosmic rays, and Earth magnetosphere." },
-        { prefix: "Cartosat", agency: "ISRO", subtitle: "Earth Observation Satellite", desc: "High-resolution multispectral imaging spacecraft for cartographic mapping." },
-        { prefix: "GSAT", agency: "ISRO", subtitle: "Geostationary Comms Satellite", desc: "Geostationary telecommunications and meteorological relay satellite." },
-        { prefix: "Sentinel", agency: "ESA", subtitle: "Copernicus Environmental Monitor", desc: "Radar and multispectral Earth observation constellation." },
-        { prefix: "Beidou-3", agency: "CNSA", subtitle: "Global Navigation Satellite", desc: "Orbital positioning, navigation, and atomic timing network." },
-        { prefix: "HTV Kounotori", agency: "JAXA", subtitle: "Orbital Logistics Module", desc: "Automated resupply spacecraft supporting orbital laboratory operations." }
-      ];
-
-      var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      var missions = coreMissions.slice();
-
-      for (var i = 13; i <= 600; i++) {
-        var tpl = series[i % series.length];
-        var numStr = String(i);
-        while (numStr.length < 3) { numStr = "0" + numStr; }
-        missions.push({
-          id: i,
-          name: tpl.prefix + "-" + numStr,
-          agency: tpl.agency,
-          date: ((i % 28) + 1) + " " + months[i % 12] + " " + (1965 + (i % 60)),
-          subtitle: tpl.subtitle,
-          description: tpl.desc,
-          crew: "Uncrewed",
-          image: defaultImg
-        });
-      }
-
-      var filteredMissions = missions.slice();
-      var currentPage = 1;
-      var pageSize = 30;
-
-      var archiveView = document.getElementById("archiveView");
-      var dossierView = document.getElementById("dossierView");
-      var grid = document.getElementById("missionGrid");
-      var searchInput = document.getElementById("searchInput");
-      var agencyFilter = document.getElementById("agencyFilter");
-      var statsBar = document.getElementById("statsBar");
-      var paginationControls = document.getElementById("paginationControls");
-      var pageIndicator = document.getElementById("pageIndicator");
-      var prevBtn = document.getElementById("prevBtn");
-      var nextBtn = document.getElementById("nextBtn");
-
-      function buildTechnicalArticle(m) {
-        var chapters = [
-          {
-            title: "1. Executive Mission Profile & Strategic Mandate",
-            p1: m.description + " Conceived, architected, and operated under the primary programmatic authority of " + m.agency + ", the " + m.name + " spacecraft represents a flagship aerospace platform engineered to survive sustained hard-vacuum exposure, severe thermal gradients, micrometeoroid impacts, and intense galactic cosmic radiation. From Phase-A conceptual feasibility studies through Preliminary Design Review (PDR), Critical Design Review (CDR), structural qualification, and flight readiness certification, every subsystem aboard " + m.name + " was validated against strict human-rated or Class-A deep-space reliability standards.",
-            p2: "The overarching operational mandate of " + m.name + " centers on continuous high-cadence telemetry acquisition, precision orbital station-keeping, and uninterrupted scientific observation. Deterministic onboard flight sequencers allow the vehicle to execute complex time-tagged command blocks during ground-station occultations and solar conjunctions without compromising pointing stability or electrical power margins."
-          },
-          {
-            title: "2. Historical Conception & Programmatic Evolution",
-            p1: "The engineering lineage of " + m.name + " emerged from multi-year feasibility assessments conducted by " + m.agency + " mission planners seeking to close critical observational and technological gaps in orbital and planetary science. Early trade studies evaluated competing bus geometries, propulsion mass fractions, and launch vehicle shroud constraints before locking in the final flight configuration.",
-            p2: "During the assembly, integration, and testing (AI&T) campaign, full-scale engineering qualification models (EQMs) underwent electromagnetic compatibility (EMC) chamber sweeps, acoustic reverberation testing exceeding 142 decibels, and multi-week thermal-vacuum (TVAC) cycling to eliminate early-life component failures prior to launch pad rollout."
-          },
-          {
-            title: "3. Launch Vehicle Integration & Ascent Trajectory",
-            p1: "Prior to liftoff on " + m.date + ", " + m.name + " underwent ISO Class-5 cleanroom encapsulation inside a composite acoustic payload fairing. Mated to the upper stage via a low-shock motorized clamp-band payload attach fitting (PAF), the spacecraft endured peak axial accelerations exceeding 4.5 g, transonic buffet loads, and staging transients during atmospheric ascent.",
-            p2: "Following main engine cutoff (MECO) and upper-stage orbital injection burn, redundant pyro-actuated separation bolts and calibrated helical springs imparted a clean tip-off velocity, automatically triggering the onboard deployment sequencer, solar array release, and initial Sun-acquisition control loop."
-          },
-          {
-            title: "4. Orbital Mechanics, Astrodynamics & Trajectory Design",
-            p1: "Flight dynamics engineers designed the operational trajectory of " + m.name + " using high-fidelity n-body gravitational propagators accounting for Earth or planetary oblateness (J2-J6 harmonics), solar radiation pressure perturbations, third-body lunar/solar gravitational tug, and residual atmospheric drag.",
-            p2: "Periodic station-keeping and momentum-management burns maintain the spacecraft within tight orbital control boxes, ensuring repeatable ground-track lighting conditions for optical sensors and predictable communication windows with global tracking stations."
-          },
-          {
-            title: "5. Primary Structural Bus & Aerospace Metallurgy",
-            p1: "The primary load-bearing skeleton of " + m.name + " utilizes an aerospace-grade aluminum-lithium (Al-Li 2195) central thrust cylinder paired with carbon-fiber reinforced polymer (CFRP) honeycomb equipment decks. This hybrid composite-metallic structure maximizes specific stiffness while suppressing structural eigenmodes above 45 Hz.",
-            p2: "Titanium flexures and kinematic mounts isolate sensitive optical benches and inertial measurement units from propellant slosh dynamics and reaction wheel harmonic vibrations, preserving sub-arcsecond mechanical alignment across extreme temperature swings."
-          },
-          {
-            title: "6. Passive & Active Thermal Control Subsystem (TCS)",
-            p1: "Operating in the vacuum of space eliminates convective cooling, forcing " + m.name + " to regulate internal electronics temperatures purely through radiative heat rejection and conductive heat-pipe networks. Multi-layer insulation (MLI) blankets composed of 25 layers of embossed aluminized Kapton and Mylar shield the bus from external thermal fluxes ranging from -165 C in eclipse to +135 C in full solar illumination.",
-            p2: "High-power avionics modules are bolted directly onto variable-conductance ammonia heat-pipe panels coupled to silver-teflon Optical Solar Reflector (OSR) radiators, while proportional-integral-derivative (PID) controlled polyimide film heaters maintain propellant valves, star trackers, and battery cells inside narrow thermal deadbands."
-          },
-          {
-            title: "7. Guidance, Navigation & Attitude Control (GNC / ADCS)",
-            p1: "Three-axis attitude determination and control aboard " + m.name + " is governed by a six-state multiplicative extended Kalman filter (MEKF) fusing high-rate measurements from dual autonomous wide-field star trackers, digital two-axis sun sensors, nadir Earth horizon sensors, and hemispherical resonator gyroscopes (HRGs).",
-            p2: "Zero-propellant precision slewing relies on four carbon-rotor reaction wheel assemblies arranged in a skewed tetrahedral pyramid for single-wheel fault tolerance. Accumulated secular angular momentum caused by solar radiation torque is periodically desaturated using three-axis electromagnetic torque rods or pulsed attitude thrusters."
-          },
-          {
-            title: "8. Electrical Power Subsystem (EPS) & Bus Regulation",
-            p1: "As illustrated in Figure 1.1 on the right panel, primary electrical power generation on " + m.name + " utilizes deployed wings of radiation-hardened triple-junction GaInP/GaAs/Ge photovoltaic cells or multi-mission radioisotope thermoelectric generators (MMRTGs) for outer-planet trajectories beyond 3 AU.",
-            p2: "Raw array output passes through a sequential shunt unit (SSU) and maximum power point tracker (MPPT) to maintain a tightly regulated 28V DC main power bus. During orbital eclipses and peak high-gain downlink bursts, energy is supplied by space-qualified lithium-ion battery banks protected by active cell-balancing circuits and solid-state power controllers (SSPCs) that trip within 15 microseconds of an over-current fault."
-          },
-          {
-            title: "9. Command & Data Handling (C&DH) & On-Board Computer",
-            p1: "The central avionics core of " + m.name + " is built around a dual-redundant, radiation-hardened RISC processor architecture running a deterministic real-time operating system (RTOS). Triple modular redundancy (TMR) logic gates and hardware Error Detection and Correction (EDAC) memory scrubbing continuously repair single-event upsets (SEUs) induced by trapped Van Allen belt protons.",
-            p2: "Non-volatile NAND flash solid-state recorders (SSRs) buffer gigabits of compressed science telemetry and housekeeping logs between ground passes, interconnected via deterministic MIL-STD-1553B and high-speed SpaceWire serial data buses."
-          },
-          {
-            title: "10. Flight Software Architecture & Autonomy Engine",
-            p1: "Written in safety-critical C/C++ adhering to strict MISRA aerospace coding standards, the flight software (FSW) aboard " + m.name + " partitions critical attitude control loops from lower-priority payload data processing using strict time-and-space partitioning.",
-            p2: "An onboard virtual machine executes stored command sequences, relative-time macros, and conditional telemetry monitors, enabling autonomous target tracking, eclipse entry preparation, and automated antenna pointing without real-time joystick control from Earth."
-          },
-          {
-            title: "11. RF Transponder & Deep-Space Telemetry Architecture",
-            p1: "As mapped in Figure 1.2 on the right panel, bidirectional communications rely on coherent S-band, X-band, and Ka-band transponders formatted under international CCSDS packet telemetry and telecommand standards. Phase-modulated downlinks pass through a waveguide diplexer and high-efficiency Traveling-Wave Tube Amplifier (TWTA) into a parabolic high-gain dish antenna.",
-            p2: "Low-density parity-check (LDPC) and Reed-Solomon forward error correction (FEC) coding allows ground-based 34-meter and 70-meter parabolic tracking dishes to recover clean telemetry frames at signal-to-noise ratios approaching the theoretical Shannon limit."
-          },
-          {
-            title: "12. Propulsion Systems & Reaction Control Hardware",
-            p1: "Orbit raising, inclination corrections, and collision-avoidance maneuvers on " + m.name + " are executed by a blowdown or pressure-regulated hydrazine monopropellant or NTO/MMH hypergolic bipropellant propulsion module. Surface-tension propellant management devices (PMDs) inside forged titanium tanks ensure bubble-free liquid feed under microgravity conditions.",
-            p2: "Latching isolation valves, redundant pyro-valves, and iridium-coated rhenium thrust chambers provide crisp minimum-impulse bits for precision delta-V execution across the entire operational lifespan of the mission."
-          },
-          {
-            title: "13. Optical, Spectral & Particle Instrumentation Suite",
-            p1: "The science payload deck of " + m.name + " integrates precision-calibrated imaging spectrometers, triaxial fluxgate magnetometers, Langmuir plasma probes, and radiation-tolerant CMOS/CCD focal plane arrays cooled by passive cryoradiators.",
-            p2: "Every scientific observation packet is synchronized to an ultra-stable oscillator (USO) rubidium atomic reference clock and stamped with instantaneous attitude quaternions and GPS/Doppler ephemeris vectors."
-          },
-          {
-            title: "14. Autonomous Fault Detection, Isolation & Recovery (FDIR)",
-            p1: "To survive unexpected hardware anomalies without waiting for round-trip light-time commands from Earth, " + m.name + " runs multi-tiered FDIR software monitors watching bus voltages, thruster catalyst temperatures, reaction wheel currents, and processor watchdog heartbeats.",
-            p2: "If a primary string fails to respond within three consecutive control cycles, the FDIR engine automatically power-cycles the subsystem, switches to the cold-spare redundant unit, and transitions the spacecraft into a power-positive Sun-pointing Safe Mode if needed."
-          },
-          {
-            title: "15. Ground Segment, Mission Control & DSN Tracking",
-            p1: "Daily flight operations for " + m.name + " are coordinated from the " + m.agency + " Mission Operations Center (MOC), where flight controllers monitor real-time health-and-status telemetry displays, upload updated ephemeris tables, and schedule antenna tracks across global ground station networks.",
-            p2: "Two-way coherent Doppler ranging and Delta-Differential One-Way Ranging (Delta-DOR) interferometry enable flight dynamics teams to reconstruct the spacecraft position to within meter-level accuracy across orbital and interplanetary distances."
-          },
-          {
-            title: "16. Radiation Hardening & Space Weather Resilience",
-            p1: "Electronic assemblies aboard " + m.name + " utilize silicon-on-insulator (SOI) semiconductor fabrication and spot-shielding with tantalum plates to withstand total ionizing dose (TID) accumulation exceeding 100 krad(Si). Latch-up current limiters protect sensitive analog-to-digital converters during geomagnetic storms and solar coronal mass ejections.",
-            p2: "External harnesses are wrapped in conductive metallic overbraid grounded to the primary chassis to prevent differential spacecraft charging and electrostatic discharge (ESD) anomalies."
-          },
-          {
-            title: "17. Mechanisms, Deployables & Pyrotechnic Actuators",
-            p1: "To fit inside the launch vehicle fairing, " + m.name + " launched in a compact stowed configuration before deploying multi-panel solar wings, magnetometer booms, and high-gain antenna gimbals via low-shock non-explosive actuators (NEAs) and spring-loaded hinges.",
-            p2: "Beryllium-copper rotary dampers control deployment angular rates, preventing mechanical shock loads at latch lock-up, while micro-switches confirm positive mechanical engagement to flight software."
-          },
-          {
-            title: "18. Mission Timeline, Commissioning & Nominal Operations",
-            p1: "Immediately following launch on " + m.date + ", " + m.name + " entered the Launch and Early Orbit Phase (LEOP), during which flight controllers verified bus power balance, outgassed optical instruments, calibrated star tracker alignments, and executed initial orbit-trim maneuvers.",
-            p2: "Upon completing commissioning reviews, the spacecraft transitioned into nominal science and operational mapping phases, executing thousands of automated observation sequences and ground downlinks."
-          },
-          {
-            title: "19. End-of-Life Disposal & Space Debris Mitigation",
-            p1: "In accordance with international Inter-Agency Space Debris Coordination Committee (IADC) guidelines, " + m.name + " reserves dedicated end-of-life propellant margins for controlled atmospheric reentry or graveyard-orbit reboost.",
-            p2: "Final passivation procedures deplete residual pressurant gases, disconnect battery charging relays, and disable RF transmitters to eliminate any risk of post-mission orbital fragmentation or radio-frequency interference."
-          },
-          {
-            title: "20. Aerospace Engineering & Scientific Legacy",
-            p1: "Through sustained operational performance and high-precision telemetry delivery, " + m.name + " has validated critical flight-proven hardware architectures, enriched global scientific datasets, and established enduring engineering benchmarks for future generations of robotic and crewed space exploration.",
-            p2: "Every subsystem schematic, telemetry frame, and orbital dataset archived under " + m.name + " continues to serve as a foundational reference for aerospace engineers, astrophysicists, and mission designers worldwide."
-          }
-        ];
-
-        var bodyHtml = "";
-        var totalWords = 0;
-
-        for (var c = 0; c < chapters.length; c++) {
-          var ch = chapters[c];
-          bodyHtml += "<h3>" + ch.title + "</h3><p>" + ch.p1 + "</p><p>" + ch.p2 + "</p>";
-          totalWords += (ch.title + " " + ch.p1 + " " + ch.p2).split(/\s+/).length;
-        }
-
-        return '' +
-          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">' +
-            '<span class="agency">' + m.agency + '</span>' +
-            '<span style="font-size:0.78rem; color:#38bdf8; background:rgba(56,189,248,0.1); padding:0.25rem 0.65rem; border-radius:4px; font-weight:600;">20-CHAPTER TECHNICAL MONOGRAPH | ~' + totalWords + ' WORDS</span>' +
-          '</div>' +
-          '<h2>' + m.name + ' - Complete Aerospace Engineering &amp; Mission Encyclopedia</h2>' +
-          '<p class="card-subtitle" style="margin-bottom: 1.5rem;">' + m.subtitle + ' | Launched ' + m.date + ' | Archive ID #' + m.id + '</p>' +
-          bodyHtml;
-      }
-
-      function renderCircuits() {
-        document.getElementById("powerCircuitContainer").innerHTML =
-          '<svg viewBox="0 0 360 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect x="10" y="20" width="85" height="45" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>' +
-            '<text x="52" y="40" fill="#f8fafc" font-size="10" text-anchor="middle" font-weight="bold">SOLAR / RTG</text>' +
-            '<text x="52" y="54" fill="#38bdf8" font-size="9" text-anchor="middle">42V Raw Input</text>' +
-            '<line x1="95" y1="42" x2="135" y2="42" stroke="#38bdf8" stroke-width="1.5"/>' +
-            '<rect x="135" y="20" width="90" height="45" rx="6" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>' +
-            '<text x="180" y="40" fill="#f8fafc" font-size="10" text-anchor="middle" font-weight="bold">MPPT / SSU</text>' +
-            '<text x="180" y="54" fill="#9ca3af" font-size="9" text-anchor="middle">28V Bus Reg</text>' +
-            '<line x1="225" y1="42" x2="265" y2="42" stroke="#38bdf8" stroke-width="1.5"/>' +
-            '<rect x="265" y="20" width="85" height="45" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>' +
-            '<text x="307" y="40" fill="#f8fafc" font-size="10" text-anchor="middle" font-weight="bold">PDU / SSPC</text>' +
-            '<text x="307" y="54" fill="#34d399" font-size="9" text-anchor="middle">OBC &amp; Payloads</text>' +
-            '<line x1="180" y1="65" x2="180" y2="105" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="3,3"/>' +
-            '<rect x="125" y="105" width="110" height="48" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>' +
-            '<text x="180" y="126" fill="#f8fafc" font-size="10" text-anchor="middle" font-weight="bold">LI-ION BATTERY</text>' +
-            '<text x="180" y="141" fill="#f59e0b" font-size="9" text-anchor="middle">Eclipse Backup Bus</text>' +
-          '</svg>';
-
-        document.getElementById("rfCircuitContainer").innerHTML =
-          '<svg viewBox="0 0 360 155" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect x="10" y="50" width="85" height="50" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>' +
-            '<text x="52" y="72" fill="#f8fafc" font-size="10" text-anchor="middle" font-weight="bold">CCSDS OBC</text>' +
-            '<text x="52" y="86" fill="#9ca3af" font-size="9" text-anchor="middle">Telemetry Frame</text>' +
-            '<line x1="95" y1="75" x2="130" y2="75" stroke="#38bdf8" stroke-width="1.5"/>' +
-            '<rect x="130" y="50" width="90" height="50" rx="6" fill="#0f172a" stroke="#c084fc" stroke-width="1.5"/>' +
-            '<text x="175" y="72" fill="#f8fafc" font-size="10" text-anchor="middle" font-weight="bold">TWTA / LNA</text>' +
-            '<text x="175" y="86" fill="#c084fc" font-size="9" text-anchor="middle">X-Band Amp</text>' +
-            '<line x1="220" y1="75" x2="255" y2="75" stroke="#38bdf8" stroke-width="1.5"/>' +
-            '<rect x="255" y="50" width="95" height="50" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>' +
-            '<text x="302" y="72" fill="#f8fafc" font-size="10" text-anchor="middle" font-weight="bold">HGA DISH</text>' +
-            '<text x="302" y="86" fill="#34d399" font-size="9" text-anchor="middle">8.4 GHz Downlink</text>' +
-          '</svg>';
-      }
-
-      function openDossier(index) {
-        var m = filteredMissions[index];
+    grid.onclick = function (e) {
+      if (e.target && e.target.classList.contains("details-btn")) {
+        var m = filtered[Number(e.target.getAttribute("data-idx"))];
         if (!m) return;
-
-        var idStr = String(m.id);
-        while (idStr.length < 4) { idStr = "0" + idStr; }
-
-        document.getElementById("dossierIdBadge").textContent = "ARCHIVE RECORD #" + idStr;
-        document.getElementById("dossierTextContainer").innerHTML = buildTechnicalArticle(m);
-        document.getElementById("dossierHeroImg").src = m.image || defaultImg;
+        document.getElementById("dossierIdBadge").textContent = "ARCHIVE RECORD #" + ("0000" + m.id).slice(-4);
+        document.getElementById("dossierTextContainer").innerHTML = buildMonograph(m);
+        document.getElementById("dossierHeroImg").src = m.image;
         document.getElementById("specAgency").textContent = m.agency;
         document.getElementById("specDate").textContent = m.date;
         document.getElementById("specCrew").textContent = m.crew;
-        renderCircuits();
-
-        archiveView.style.display = "none";
-        dossierView.classList.add("active");
+        document.getElementById("powerCircuitContainer").innerHTML = '<svg viewBox="0 0 360 165" width="100%" height="auto"><rect x="10" y="20" width="85" height="45" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/><text x="52" y="40" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">SOLAR/RTG</text><text x="52" y="54" fill="#38bdf8" font-size="9" text-anchor="middle">42V Input</text><line x1="95" y1="42" x2="135" y2="42" stroke="#38bdf8" stroke-width="1.5"/><rect x="135" y="20" width="90" height="45" rx="6" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/><text x="180" y="40" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">MPPT/SSU</text><text x="180" y="54" fill="#9ca3af" font-size="9" text-anchor="middle">28V Bus</text><line x1="225" y1="42" x2="265" y2="42" stroke="#38bdf8" stroke-width="1.5"/><rect x="265" y="20" width="85" height="45" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/><text x="307" y="40" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">PDU/SSPC</text><text x="307" y="54" fill="#34d399" font-size="9" text-anchor="middle">OBC Bus</text><line x1="180" y1="65" x2="180" y2="100" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="3,3"/><rect x="125" y="100" width="110" height="45" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/><text x="180" y="120" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">LI-ION BATTERY</text><text x="180" y="135" fill="#f59e0b" font-size="9" text-anchor="middle">Eclipse Backup</text></svg>';
+        document.getElementById("rfCircuitContainer").innerHTML = '<svg viewBox="0 0 360 140" width="100%" height="auto"><rect x="10" y="45" width="85" height="48" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/><text x="52" y="67" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">CCSDS OBC</text><text x="52" y="81" fill="#9ca3af" font-size="9" text-anchor="middle">Telemetry</text><line x1="95" y1="69" x2="130" y2="69" stroke="#38bdf8" stroke-width="1.5"/><rect x="130" y="45" width="90" height="48" rx="6" fill="#0f172a" stroke="#c084fc" stroke-width="1.5"/><text x="175" y="67" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">TWTA/LNA</text><text x="175" y="81" fill="#c084fc" font-size="9" text-anchor="middle">X-Band Amp</text><line x1="220" y1="69" x2="255" y2="69" stroke="#38bdf8" stroke-width="1.5"/><rect x="255" y="45" width="95" height="48" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/><text x="302" y="67" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">HGA DISH</text><text x="302" y="81" fill="#34d399" font-size="9" text-anchor="middle">8.4 GHz</text></svg>';
+        document.getElementById("archiveView").style.display = "none";
+        document.getElementById("dossierView").classList.add("active");
         window.scrollTo(0, 0);
       }
-
-      function closeDossier() {
-        dossierView.classList.remove("active");
-        archiveView.style.display = "block";
-        window.scrollTo(0, 0);
-      }
-
-      function renderPage() {
-        var totalPages = Math.ceil(filteredMissions.length / pageSize) || 1;
-        if (currentPage > totalPages) currentPage = totalPages;
-        if (currentPage < 1) currentPage = 1;
-
-        var start = (currentPage - 1) * pageSize;
-        var pageItems = filteredMissions.slice(start, start + pageSize);
-
-        statsBar.textContent = filteredMissions.length === 1 && filteredMissions[0].id === 9999
-          ? 'Showing 1 extended archive match for "' + searchInput.value.trim() + '"'
-          : "Showing " + (start + 1) + " to " + Math.min(start + pageSize, filteredMissions.length) + " of " + filteredMissions.length + " missions";
-
-        var html = "";
-        for (var j = 0; j < pageItems.length; j++) {
-          var m = pageItems[j];
-          html += '<div class="card">' +
-            '<div>' +
-              '<div class="card-top">' +
-                '<div>' +
-                  '<div class="card-meta">' +
-                    '<span class="agency">' + m.agency + '</span>' +
-                    '<span class="date">' + m.date + '</span>' +
-                  '</div>' +
-                  '<h2>' + m.name + '</h2>' +
-                  '<p class="card-subtitle">' + m.subtitle + '</p>' +
-                '</div>' +
-                '<img src="' + (m.image || defaultImg) + '" alt="' + m.name + '" class="card-thumb" loading="lazy">' +
-              '</div>' +
-              '<p class="card-desc">' + m.description + '</p>' +
-            '</div>' +
-            '<div class="card-footer">' +
-              '<span>Crew: ' + m.crew + '</span>' +
-              '<button type="button" class="details-btn" data-index="' + (start + j) + '">Inspect Record &rarr;</button>' +
-            '</div>' +
-          '</div>';
-        }
-        grid.innerHTML = html;
-
-        if (filteredMissions.length > pageSize) {
-          paginationControls.style.display = "flex";
-          pageIndicator.textContent = "Page " + currentPage + " of " + totalPages;
-          prevBtn.disabled = currentPage === 1;
-          nextBtn.disabled = currentPage === totalPages;
-        } else {
-          paginationControls.style.display = "none";
-        }
-      }
-
-      function filterMissions() {
-        var rawQuery = searchInput.value.trim();
-        var query = rawQuery.toLowerCase();
-        var selectedAgency = agencyFilter.value;
-
-        filteredMissions = missions.filter(function (m) {
-          var matchesSearch =
-            m.name.toLowerCase().indexOf(query) !== -1 ||
-            m.description.toLowerCase().indexOf(query) !== -1 ||
-            m.subtitle.toLowerCase().indexOf(query) !== -1;
-          var matchesAgency = selectedAgency === "ALL" || m.agency.indexOf(selectedAgency) !== -1;
-          return matchesSearch && matchesAgency;
-        });
-
-        if (filteredMissions.length === 0 && rawQuery.length >= 2) {
-          filteredMissions = [{
-            id: 9999,
-            name: rawQuery.toUpperCase(),
-            agency: "EXTENDED ARCHIVE",
-            date: "Indexed Record",
-            subtitle: "Orbital & Deep-Space Mission Profile",
-            description: "Archival mission specification for " + rawQuery + ". Registered in the extended global spacecraft catalog with full telemetry indexing.",
-            crew: "Uncrewed / Crewed",
-            image: defaultImg
-          }];
-        }
-
-        currentPage = 1;
-        renderPage();
-      }
-
-      grid.addEventListener("click", function (e) {
-        if (e.target && e.target.classList.contains("details-btn")) {
-          openDossier(Number(e.target.getAttribute("data-index")));
-        }
-      });
-
-      document.getElementById("backToArchiveBtn").addEventListener("click", closeDossier);
-
-      prevBtn.addEventListener("click", function () {
-        currentPage--;
-        renderPage();
-        window.scrollTo(0, 0);
-      });
-
-      nextBtn.addEventListener("click", function () {
+    };
+    document.getElementById("backToArchiveBtn").onclick = function () {
+      document.getElementById("dossierView").classList.remove("active");
+      document.getElementById("archiveView").style.display = "block";
+      window.scrollTo(0, 0);
+    };
+    document.getElementById("prevBtn").onclick = function () { page--; render(); window.scrollTo(0, 0); };
+    document.getElementById("nextBtn").onclick = function () { page++; render(); window.scrollTo(0, 0); };
+    document.getElementById("searchInput").oninput = filter;
+    document.getElementById("agencyFilter").onchange = filter;
+    render();
+  </script>
+</body>
+</html>
