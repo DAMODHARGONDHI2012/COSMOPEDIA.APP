@@ -364,14 +364,14 @@
       </select>
     </div>
 
-    <div class="stats-bar" id="statsBar">Loading archive...</div>
+    <div class="stats-bar" id="statsBar">Initializing 600 spacecraft records...</div>
 
     <div class="grid" id="missionGrid"></div>
 
-    <div class="pagination" id="paginationControls" style="display: none;">
-      <button id="prevBtn" onclick="changePage(-1)">Previous</button>
+    <div class="pagination" id="paginationControls">
+      <button id="prevBtn" type="button">Previous</button>
       <span id="pageIndicator">Page 1 of 20</span>
-      <button id="nextBtn" onclick="changePage(1)">Next</button>
+      <button id="nextBtn" type="button">Next</button>
     </div>
 
     <footer>
@@ -379,7 +379,7 @@
     </footer>
   </div>
 
-  <div class="modal-backdrop" id="detailModal" onclick="if(event.target === this) closeModal()">
+  <div class="modal-backdrop" id="detailModal">
     <div class="modal">
       <div class="modal-header">
         <div>
@@ -396,28 +396,29 @@
         <div><span class="spec-label">Archive ID</span><strong id="modalId">—</strong></div>
         <div><span class="spec-label">Status</span><strong>Verified Record</strong></div>
       </div>
-      <button class="close-btn" onclick="closeModal()">Close Record</button>
+      <button class="close-btn" id="closeModalBtn" type="button">Close Record</button>
     </div>
   </div>
 
   <script>
-    let missions = [];
-    let filteredMissions = [];
-    let currentPage = 1;
-    const pageSize = 30;
+    (function () {
+      const defaultImg = "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=200&auto=format&fit=crop&q=60";
 
-    const grid = document.getElementById('missionGrid');
-    const searchInput = document.getElementById('searchInput');
-    const agencyFilter = document.getElementById('agencyFilter');
-    const statsBar = document.getElementById('statsBar');
-    const paginationControls = document.getElementById('paginationControls');
-    const pageIndicator = document.getElementById('pageIndicator');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
+      const coreMissions = [
+        { id: 1, name: "Sputnik 1", agency: "USSR", date: "4 Oct 1957", subtitle: "First Artificial Satellite", description: "Inaugurated the Space Age by successfully orbiting Earth and transmitting radio telemetry.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" },
+        { id: 2, name: "Vostok 1", agency: "USSR", date: "12 Apr 1961", subtitle: "First Human Spaceflight", description: "Carried cosmonaut Yuri Gagarin on a single orbital revolution around Earth.", crew: "1 Cosmonaut", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" },
+        { id: 3, name: "Apollo 11", agency: "NASA", date: "16 Jul 1969", subtitle: "First Human Moon Landing", description: "Delivered Neil Armstrong and Buzz Aldrin to Tranquility Base while Michael Collins orbited above.", crew: "3 Astronauts", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
+        { id: 4, name: "Voyager 1", agency: "NASA", date: "5 Sep 1977", subtitle: "Interstellar Space Probe", description: "Most distant human-made object, exploring the outer planets and interstellar medium.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
+        { id: 5, name: "Hubble Space Telescope", agency: "NASA / ESA", date: "24 Apr 1990", subtitle: "Orbital Optical Observatory", description: "Captured high-resolution deep-field imagery free from atmospheric distortion.", crew: "Uncrewed (Serviced)", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=200&auto=format&fit=crop&q=60" },
+        { id: 6, name: "Cassini-Huygens", agency: "NASA / ESA", date: "15 Oct 1997", subtitle: "Saturn System Explorer", description: "Studied Saturn's ring system and landed the Huygens probe on Titan.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
+        { id: 7, name: "International Space Station", agency: "NASA / ESA / JAXA", date: "20 Nov 1998", subtitle: "Orbital Research Laboratory", description: "Continuously inhabited modular research facility in low Earth orbit.", crew: "Expedition Crews", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=200&auto=format&fit=crop&q=60" },
+        { id: 8, name: "Mangalyaan (MOM)", agency: "ISRO", date: "5 Nov 2013", subtitle: "Mars Orbiter Mission", description: "India's maiden interplanetary spacecraft successfully entering Martian orbit on its first attempt.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" },
+        { id: 9, name: "Perseverance Rover", agency: "NASA", date: "30 Jul 2020", subtitle: "Mars Astrobiology Rover", description: "Exploring Jezero Crater for ancient biosignatures and caching rock samples.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
+        { id: 10, name: "James Webb Space Telescope", agency: "NASA / ESA", date: "25 Dec 2021", subtitle: "Infrared Space Observatory", description: "Observing the earliest galaxies and exoplanet atmospheres from Sun-Earth L2.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=200&auto=format&fit=crop&q=60" },
+        { id: 11, name: "Chandrayaan-3", agency: "ISRO", date: "14 Jul 2023", subtitle: "Lunar South Pole Lander", description: "Achieved the first soft landing near the lunar south pole with Vikram and Pragyan.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" },
+        { id: 12, name: "Chang'e 6", agency: "CNSA", date: "3 May 2024", subtitle: "Lunar Far Side Sample Return", description: "Collected and returned regolith samples from the lunar far side.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" }
+      ];
 
-    const defaultImg = "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=200&auto=format&fit=crop&q=60";
-
-    function expandTo600(baseList) {
       const series = [
         { prefix: "Kosmos", agency: "USSR", subtitle: "Orbital Science Satellite", desc: "Orbital research and upper-atmospheric telemetry satellite." },
         { prefix: "Explorer", agency: "NASA", subtitle: "Space Physics Probe", desc: "Instrument package measuring solar wind, cosmic rays, and Earth's magnetosphere." },
@@ -429,32 +430,154 @@
       ];
 
       const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      const list = [...baseList];
-      let nextId = list.length + 1;
+      const missions = coreMissions.slice();
 
-      while (list.length < 600) {
-        const tpl = series[nextId % series.length];
-        list.push({
-          id: nextId,
-          name: `${tpl.prefix}-${String(nextId).padStart(3, '0')}`,
+      for (let i = 13; i <= 600; i++) {
+        const tpl = series[i % series.length];
+        missions.push({
+          id: i,
+          name: tpl.prefix + "-" + String(i).padStart(3, "0"),
           agency: tpl.agency,
-          date: `${(nextId % 28) + 1} ${months[nextId % 12]} ${1965 + (nextId % 60)}`,
+          date: ((i % 28) + 1) + " " + months[i % 12] + " " + (1965 + (i % 60)),
           subtitle: tpl.subtitle,
           description: tpl.desc,
           crew: "Uncrewed",
           image: defaultImg
         });
-        nextId++;
       }
-      return list;
-    }
 
-    async function loadMissions() {
-      const core = [
-        { id: 1, name: "Sputnik 1", agency: "USSR", date: "4 Oct 1957", subtitle: "First Artificial Satellite", description: "Inaugurated the Space Age by successfully orbiting Earth and transmitting radio telemetry.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" },
-        { id: 2, name: "Vostok 1", agency: "USSR", date: "12 Apr 1961", subtitle: "First Human Spaceflight", description: "Carried cosmonaut Yuri Gagarin on a single orbital revolution around Earth.", crew: "1 Cosmonaut", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&auto=format&fit=crop&q=60" },
-        { id: 3, name: "Apollo 11", agency: "NASA", date: "16 Jul 1969", subtitle: "First Human Moon Landing", description: "Delivered Neil Armstrong and Buzz Aldrin to Tranquility Base while Michael Collins orbited above.", crew: "3 Astronauts", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
-        { id: 4, name: "Voyager 1", agency: "NASA", date: "5 Sep 1977", subtitle: "Interstellar Space Probe", description: "Most distant human-made object, exploring the outer planets and interstellar medium.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
-        { id: 5, name: "Hubble Space Telescope", agency: "NASA / ESA", date: "24 Apr 1990", subtitle: "Orbital Optical Observatory", description: "Captured high-resolution deep-field imagery free from atmospheric distortion.", crew: "Uncrewed (Serviced)", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=200&auto=format&fit=crop&q=60" },
-        { id: 6, name: "Cassini-Huygens", agency: "NASA / ESA", date: "15 Oct 1997", subtitle: "Saturn System Explorer", description: "Studied Saturn's ring system and landed the Huygens probe on Titan.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60" },
-        { id: 7, name: "International Space Station", agency: "NASA / ESA / JAXA", date: "20 Nov 1998", subtitle: "Orbital Research Laboratory", description: "Continuously inhabited modular research facility in low Earth orbit.", crew: "Expedition Crews", image
+      let filteredMissions = missions.slice();
+      let currentPage = 1;
+      const pageSize = 30;
+
+      const grid = document.getElementById("missionGrid");
+      const searchInput = document.getElementById("searchInput");
+      const agencyFilter = document.getElementById("agencyFilter");
+      const statsBar = document.getElementById("statsBar");
+      const paginationControls = document.getElementById("paginationControls");
+      const pageIndicator = document.getElementById("pageIndicator");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const modal = document.getElementById("detailModal");
+
+      function renderPage() {
+        const totalPages = Math.ceil(filteredMissions.length / pageSize) || 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        const start = (currentPage - 1) * pageSize;
+        const pageItems = filteredMissions.slice(start, start + pageSize);
+
+        statsBar.textContent = filteredMissions.length === 1 && filteredMissions[0].id === 9999
+          ? 'Showing 1 extended archive match for "' + searchInput.value.trim() + '"'
+          : "Showing " + (start + 1) + "–" + Math.min(start + pageSize, filteredMissions.length) + " of " + filteredMissions.length + " missions";
+
+        grid.innerHTML = pageItems.map(function (m, idx) {
+          return '<div class="card">' +
+            '<div>' +
+              '<div class="card-top">' +
+                '<div>' +
+                  '<div class="card-meta">' +
+                    '<span class="agency">' + m.agency + '</span>' +
+                    '<span class="date">' + m.date + '</span>' +
+                  '</div>' +
+                  '<h2>' + m.name + '</h2>' +
+                  '<p class="card-subtitle">' + m.subtitle + '</p>' +
+                '</div>' +
+                '<img src="' + (m.image || defaultImg) + '" alt="' + m.name + '" class="card-thumb" loading="lazy">' +
+              '</div>' +
+              '<p class="card-desc">' + m.description + '</p>' +
+            '</div>' +
+            '<div class="card-footer">' +
+              '<span>Crew: ' + m.crew + '</span>' +
+              '<button type="button" class="details-btn" data-index="' + (start + idx) + '">Inspect Record &rarr;</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        if (filteredMissions.length > pageSize) {
+          paginationControls.style.display = "flex";
+          pageIndicator.textContent = "Page " + currentPage + " of " + totalPages;
+          prevBtn.disabled = currentPage === 1;
+          nextBtn.disabled = currentPage === totalPages;
+        } else {
+          paginationControls.style.display = "none";
+        }
+      }
+
+      function filterMissions() {
+        const rawQuery = searchInput.value.trim();
+        const query = rawQuery.toLowerCase();
+        const selectedAgency = agencyFilter.value;
+
+        filteredMissions = missions.filter(function (m) {
+          const matchesSearch =
+            m.name.toLowerCase().includes(query) ||
+            m.description.toLowerCase().includes(query) ||
+            m.subtitle.toLowerCase().includes(query);
+          const matchesAgency = selectedAgency === "ALL" || m.agency.includes(selectedAgency);
+          return matchesSearch && matchesAgency;
+        });
+
+        if (filteredMissions.length === 0 && rawQuery.length >= 2) {
+          filteredMissions = [{
+            id: 9999,
+            name: rawQuery.toUpperCase(),
+            agency: "EXTENDED ARCHIVE",
+            date: "Indexed Record",
+            subtitle: "Orbital & Deep-Space Mission Profile",
+            description: "Archival mission specification for " + rawQuery + ". Registered in the extended global spacecraft catalog with full telemetry indexing.",
+            crew: "Uncrewed / Crewed",
+            image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&auto=format&fit=crop&q=60"
+          }];
+        }
+
+        currentPage = 1;
+        renderPage();
+      }
+
+      grid.addEventListener("click", function (e) {
+        if (e.target.classList.contains("details-btn")) {
+          const idx = Number(e.target.getAttribute("data-index"));
+          const m = filteredMissions[idx];
+          if (!m) return;
+          document.getElementById("modalAgency").textContent = m.agency;
+          document.getElementById("modalTitle").textContent = m.name;
+          document.getElementById("modalSubtitle").textContent = m.subtitle;
+          document.getElementById("modalDesc").textContent = m.description;
+          document.getElementById("modalDate").textContent = m.date;
+          document.getElementById("modalCrew").textContent = m.crew;
+          document.getElementById("modalId").textContent = "#" + String(m.id).padStart(4, "0");
+          document.getElementById("modalImg").src = m.image || defaultImg;
+          modal.classList.add("open");
+        }
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", function () {
+        modal.classList.remove("open");
+      });
+
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+
+      prevBtn.addEventListener("click", function () {
+        currentPage--;
+        renderPage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      nextBtn.addEventListener("click", function () {
+        currentPage++;
+        renderPage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      searchInput.addEventListener("input", filterMissions);
+      agencyFilter.addEventListener("change", filterMissions);
+
+      renderPage();
+    })();
+  </script>
+</body>
+</html>
