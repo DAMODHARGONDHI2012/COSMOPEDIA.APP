@@ -1,847 +1,365 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>COSMOPEDIA — Complete Universal Spacecraft Encyclopedia</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#040711" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COSMOPEDIA - Global Spacecraft Archive</title>
   <style>
     :root {
-      --bg-deep: #040711;
-      --bg-card: rgba(13, 19, 33, 0.88);
-      --bg-panel: rgba(17, 25, 42, 0.96);
-      --border: rgba(99, 132, 189, 0.25);
-      --border-active: #58a6ff;
-      --text-main: #edf2f7;
-      --text-muted: #94a3b8;
+      --bg-color: #0b0f19;
+      --card-bg: #131c2e;
+      --card-hover: #1a2640;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
       --accent: #38bdf8;
-      --accent-purple: #a78bfa;
-      --gold: #fbbf24;
+      --accent-glow: rgba(56, 189, 248, 0.2);
+      --border: #1e293b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #111d38 0%, #060b19 55%, #02040a 100%);
+      background-color: var(--bg-color);
       color: var(--text-main);
       min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.7;
+      padding: 2rem 1rem;
     }
 
-    /* Multi-layered Parallax Starfield */
-    .stars-sm, .stars-lg { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-    .stars-sm {
-      background-image:
-        radial-gradient(1px 1px at 25px 40px, rgba(255,255,255,0.85), transparent),
-        radial-gradient(1px 1px at 110px 160px, rgba(147,197,253,0.7), transparent),
-        radial-gradient(1px 1px at 210px 90px, rgba(255,255,255,0.75), transparent),
-        radial-gradient(1px 1px at 290px 230px, rgba(196,181,253,0.65), transparent);
-      background-size: 320px 280px;
-      animation: driftSlow 90s linear infinite;
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
     }
-    .stars-lg {
-      background-image:
-        radial-gradient(2px 2px at 60px 100px, #ffffff, transparent),
-        radial-gradient(1.8px 1.8px at 240px 50px, #bae6fd, transparent),
-        radial-gradient(2.2px 2.2px at 170px 260px, #ddd6fe, transparent);
-      background-size: 420px 360px;
-      animation: driftFast 55s linear infinite;
-    }
-    @keyframes driftSlow { from { transform: translateY(0); } to { transform: translateY(-280px); } }
-    @keyframes driftFast { from { transform: translateY(0); } to { transform: translateY(-360px); } }
 
-    /* Top Navigation Bar */
-    nav {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(14px);
-      background: rgba(4, 7, 17, 0.86);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
     }
-    .nav-inner { max-width: 1140px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand-icon {
-      width: 34px; height: 34px; border-radius: 9px;
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      display: grid; place-items: center; font-weight: 800; font-size: 1rem;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
-    }
-    .brand-text h1 {
-      font-size: 1.15rem; letter-spacing: 2.5px; font-weight: 800;
-      background: linear-gradient(90deg, #f8fafc, #7dd3fc);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .brand-text span { display: block; font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.8px; text-transform: uppercase; }
-    .nav-stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .pill-stat {
-      font-size: 0.78rem; padding: 5px 11px; border-radius: 999px;
-      background: rgba(30, 41, 59, 0.75); border: 1px solid var(--border);
-      color: #cbd5e1; cursor: pointer;
-    }
-    .pill-stat.active { border-color: var(--gold); color: var(--gold); }
 
-    .container { position: relative; z-index: 1; max-width: 1140px; margin: 0 auto; padding: 24px 18px 80px; }
+    h1 {
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      background: linear-gradient(to right, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
 
-    /* Hero Search Console */
-    .hero {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(9, 14, 28, 0.94));
-      border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    p.subtitle-lead {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
     }
-    .hero h2 { font-size: 1.45rem; margin-bottom: 6px; color: #f1f5f9; }
-    .hero p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px; }
-    .search-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    input, select, button {
-      background: rgba(15, 23, 42, 0.95); border: 1px solid var(--border);
-      color: var(--text-main); padding: 11px 14px; border-radius: 10px; font-size: 0.93rem; outline: none;
-    }
-    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
-    input { flex: 1; min-width: 240px; }
-    button {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border: 1px solid #3b82f6; font-weight: 600; cursor: pointer;
-      transition: opacity 0.15s, transform 0.1s;
-    }
-    button:hover { opacity: 0.92; transform: translateY(-1px); }
 
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip {
-      font-size: 0.8rem; padding: 5px 12px; border-radius: 999px;
-      background: rgba(30, 41, 59, 0.65); border: 1px solid var(--border);
-      color: var(--text-muted); cursor: pointer; transition: all 0.15s;
+    .developer-tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 0.35rem 1rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
     }
-    .chip.active, .chip:hover { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: #e0f2fe; }
 
-    /* Live Global Search Results Strip */
-    .live-results-box {
-      display: none; margin-bottom: 22px; background: rgba(13, 21, 38, 0.94);
-      border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 14px; padding: 18px;
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
     }
-    .live-results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .live-results-header h3 { font-size: 1rem; color: #7dd3fc; }
-    .live-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-    .live-item {
-      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border); border-radius: 10px;
-      padding: 13px; cursor: pointer; transition: border-color 0.15s;
-    }
-    .live-item:hover { border-color: var(--accent); }
-    .live-item h4 { color: #f8fafc; font-size: 0.98rem; margin-bottom: 4px; }
-    .live-item p { color: var(--text-muted); font-size: 0.82rem; }
 
-    /* Spacecraft Cards Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
-      display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    @media(min-width: 640px) {
+      .controls {
+        flex-direction: row;
+        justify-content: space-between;
+      }
     }
-    .card:hover { transform: translateY(-4px); border-color: var(--border-active); box-shadow: 0 12px 28px rgba(2, 8, 23, 0.65); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-    .agency-tag {
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
-      padding: 3px 9px; border-radius: 6px; background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.25);
+
+    input, select {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .status-dot { font-size: 0.75rem; color: #94a3b8; }
-    .card h3 { font-size: 1.2rem; color: #f8fafc; margin-bottom: 6px; }
-    .card-meta { font-size: 0.8rem; color: #7dd3fc; margin-bottom: 10px; }
-    .card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    input {
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .mission-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 25px -5px var(--accent-glow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .agency-badge {
+      background-color: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .launch-date {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .mission-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .mission-subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .description {
+      color: #d1d5db;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
     .card-footer {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-top: 10px; border-top: 1px solid rgba(148, 163, 184, 0.12); font-size: 0.78rem; color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      font-size: 0.85rem;
     }
 
-    /* Wikipedia-Style Technical Article View */
-    .article-shell {
-      display: none; background: var(--bg-panel); border: 1px solid var(--border);
-      border-radius: 16px; padding: 26px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    }
-    .article-shell.active { display: block; }
-    .article-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-    .btn-ghost { background: rgba(30, 41, 59, 0.85); border-color: var(--border); }
-    .article-header { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 20px; }
-    .article-header h1 { font-size: 1.9rem; color: #f8fafc; margin-bottom: 4px; }
-    .article-subtitle { color: var(--accent); font-size: 0.92rem; }
-    .article-layout { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
-    @media (max-width: 840px) {
-      .article-layout { grid-template-columns: 1fr; }
-      .infobox { order: -1; }
+    .crew {
+      color: var(--text-muted);
     }
 
-    .toc {
-      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 18px; margin-bottom: 20px;
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
     }
-    .toc-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 8px; font-weight: 700; }
-    .toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; font-size: 0.85rem; }
-    .toc a { color: #7dd3fc; text-decoration: none; }
-    .toc a:hover { text-decoration: underline; }
 
-    .article-body h2 {
-      font-size: 1.28rem; color: #e0f2fe; border-bottom: 1px solid var(--border);
-      padding-bottom: 6px; margin: 26px 0 12px;
+    .read-more:hover {
+      text-decoration: underline;
     }
-    .article-body h3 { font-size: 1.06rem; color: #bae6fd; margin: 16px 0 8px; }
-    .article-body p { margin-bottom: 14px; color: #dbeafe; font-size: 0.96rem; }
-    .timeline-list { border-left: 2px solid var(--accent); padding-left: 16px; margin: 12px 0 18px; }
-    .timeline-item { margin-bottom: 12px; font-size: 0.92rem; }
-    .timeline-item strong { color: #7dd3fc; }
 
-    /* Wikipedia Right-Hand Infobox */
-    .infobox { background: rgba(10, 15, 28, 0.96); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .infobox-banner { background: linear-gradient(135deg, #1e3a8a, #312e81); padding: 12px 14px; font-weight: 700; font-size: 0.95rem; text-align: center; }
-    .infobox-img { width: 100%; max-height: 240px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); background: #060b19; }
-    .infobox table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    .infobox th { text-align: left; color: var(--text-muted); padding: 9px 12px; width: 38%; border-bottom: 1px solid rgba(148, 163, 184, 0.12); vertical-align: top; }
-    .infobox td { padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); color: #f1f5f9; word-break: break-word; }
-
-    .related-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .related-pill {
-      font-size: 0.8rem; padding: 6px 12px; border-radius: 8px;
-      background: rgba(30, 41, 59, 0.85); border: 1px solid var(--border);
-      color: #7dd3fc; cursor: pointer;
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
     }
-    .related-pill:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.15); }
-
-    footer { text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); }
   </style>
 </head>
 <body>
-  <div class="stars-sm"></div>
-  <div class="stars-lg"></div>
-
-  <nav>
-    <div class="nav-inner">
-      <div class="brand" onclick="closeArticle()">
-        <div class="brand-icon">C</div>
-        <div class="brand-text">
-          <h1>COSMOPEDIA</h1>
-          <span>All-Spacecraft Global Archive</span>
-        </div>
-      </div>
-      <div class="nav-stats">
-        <span class="pill-stat" id="countBadge">18,000+ Orbital & Deep-Space Missions Indexed</span>
-        <span class="pill-stat" id="favFilterBtn" onclick="toggleFavoritesView()">★ Saved (<span id="favCount">0</span>)</span>
-      </div>
-    </div>
-  </nav>
 
   <div class="container">
-    <div id="directoryView">
-      <div class="hero">
-        <h2>Universal Spacecraft & Flight Systems Encyclopedia</h2>
-        <p>Search any spacecraft ever launched since 1957 (Apollo, Soyuz, Chandrayaan, Gaganyaan, Mangalyaan, Cassini, Parker Solar Probe, Perseverance, Mir, Tiangong, Starlink, Mercury, Gemini, New Horizons, Starship) for full Wikipedia-grade histories, avionics, flight software, organizations, and crews.</p>
-        <div class="search-bar">
-          <input type="text" id="searchInput" placeholder="Search ANY spacecraft, mission, agency, software, or astronaut..." onkeydown="if(event.key==='Enter') searchGlobalArchive()" />
-          <select id="agencyFilter">
-            <option value="ALL">All Space Agencies</option>
-            <option value="NASA">NASA (United States)</option>
-            <option value="ISRO">ISRO (India)</option>
-            <option value="Soviet">Soviet / Roscosmos</option>
-            <option value="ESA">ESA (Europe)</option>
-            <option value="SpaceX">SpaceX</option>
-            <option value="CNSA">CNSA (China)</option>
-            <option value="JAXA">JAXA (Japan)</option>
-          </select>
-          <button onclick="searchGlobalArchive()">Search Global Archive</button>
-        </div>
-        <div class="chips" id="categoryChips">
-          <span class="chip active" data-cat="ALL">Featured Flagships</span>
-          <span class="chip" data-cat="Crewed">Crewed Spaceflight</span>
-          <span class="chip" data-cat="Lunar">Lunar Exploration</span>
-          <span class="chip" data-cat="Deep Space">Interplanetary & Deep Space</span>
-          <span class="chip" data-cat="Observatory">Space Telescopes</span>
-          <span class="chip" data-cat="Station">Space Stations</span>
-        </div>
-      </div>
+    <header>
+      <h1>COSMOPEDIA</h1>
+      <p class="subtitle-lead">Global archive indexing orbital and deep-space missions</p>
+      <div class="developer-tag">Developed by Gondhi Damodhar Naidu</div>
+    </header>
 
-      <!-- Live Global Wikipedia Spacecraft Matches -->
-      <div id="liveResultsBox" class="live-results-box">
-        <div class="live-results-header">
-          <h3 id="liveResultsTitle">Global Orbital Archive Matches</h3>
-          <span style="font-size:0.78rem; color:var(--text-muted);">Click any mission for full technical article & telemetry</span>
-        </div>
-        <div id="liveResultsList" class="live-list"></div>
-      </div>
-
-      <div id="cardsGrid" class="grid"></div>
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search missions, spacecraft, or descriptions...">
+      <select id="agencyFilter">
+        <option value="ALL">All Agencies</option>
+        <option value="NASA">NASA</option>
+        <option value="USSR">USSR</option>
+        <option value="ISRO">ISRO</option>
+        <option value="ESA">ESA</option>
+        <option value="CNSA">CNSA</option>
+      </select>
     </div>
 
-    <div id="articleView" class="article-shell">
-      <div class="article-actions">
-        <button class="btn-ghost" onclick="closeArticle()">← Back to Directory</button>
-        <div style="display:flex; gap:8px;">
-          <button class="btn-ghost" id="bookmarkBtn" onclick="toggleBookmarkCurrent()">☆ Save Mission</button>
-        </div>
-      </div>
-      <div id="articleContainer"></div>
+    <div class="grid" id="missionGrid">
+      <!-- Cards injected dynamically via JS -->
     </div>
-
-    <footer>
-      COSMOPEDIA • Complete Spacecraft Archive • Powered by curated aerospace telemetry & live Wikipedia / Wikimedia records.
-    </footer>
   </div>
 
   <script>
-    const SPACECRAFT_DB = [
+    const missions = [
       {
-        id: "sputnik-1",
         name: "Sputnik 1",
-        subtitle: "First Artificial Earth Satellite",
-        agency: "Soviet Space Program",
-        category: "Deep Space",
-        status: "Completed (Deorbited Jan 1958)",
-        launchDate: "4 October 1957",
-        launchVehicle: "Sputnik 8K71PS (R-7 Semyorka)",
-        launchSite: "Baikonur Cosmodrome, Site 1/5",
-        mass: "83.6 kg",
-        orbit: "Low Earth Orbit (215 × 939 km)",
-        crew: "Uncrewed",
-        software: "Electromechanical relay sequencer, pressure-switch telemetry & thermal fan control loop",
-        overview: "Sputnik 1 was the first artificial satellite placed into Earth orbit, inaugurating the Space Age. Developed by OKB-1 under Chief Designer Sergei Korolev, the 58-centimeter pressurized aluminum-magnesium sphere transmitted pulsed radio signals on 20.005 and 40.002 MHz monitored worldwide.",
-        missionHistory: "Launched during the International Geophysical Year, Sputnik 1 completed 1,440 orbits over 92 days before decaying on 4 January 1958. Doppler shifts and orbital drag measurements revealed the density of Earth's upper atmosphere and ionosphere.",
-        softwareArchitecture: "Predating stored-program digital flight computers, Sputnik 1 used hardwired electromechanical relay timers and bimetallic thermal switches. Internal nitrogen gas pressure (1.3 atm) and temperature changes modulated the pulse width of its 1-watt vacuum-tube transmitter.",
-        timeline: [
-          { date: "4 Oct 1957", event: "Liftoff from Baikonur Site 1/5 and orbital insertion." },
-          { date: "26 Oct 1957", event: "Silver-zinc batteries deplete after 21 days of radio telemetry." },
-          { date: "4 Jan 1958", event: "Atmospheric reentry after 70 million km traveled." }
-        ]
+        agency: "USSR",
+        date: "4 October 1957",
+        subtitle: "First Artificial Satellite",
+        description: "The world's first artificial satellite launched into low Earth orbit, sparking the Space Age and the space race.",
+        crew: "Uncrewed"
       },
       {
-        id: "vostok-1",
         name: "Vostok 1",
-        subtitle: "First Human Spaceflight in History",
-        agency: "Soviet Space Program",
-        category: "Crewed",
-        status: "Completed (12 April 1961)",
-        launchDate: "12 April 1961",
-        launchVehicle: "Vostok-K (8K72K)",
-        launchSite: "Baikonur Cosmodrome, Site 1",
-        mass: "4,725 kg",
-        orbit: "Low Earth Orbit (169 × 327 km)",
-        crew: "Yuri Gagarin (Pilot)",
-        software: "Automated electromechanical sequencer, optical Vzor horizon orientation & coded manual override lock ('125')",
-        overview: "Vostok 1 carried Soviet cosmonaut Yuri Gagarin on a single 108-minute orbit around Earth, marking the first crewed spaceflight in human history.",
-        missionHistory: "Controlled almost entirely automatically via ground radio commands and onboard sequencers, Vostok 1 completed one orbit before retrofire over Angola. Gagarin ejected at 7 km altitude and parachuted safely near Engels.",
-        softwareArchitecture: "Flight control relied on a stepped electromechanical program timer (Granit/Zarya telemetry links), infrared vertical horizon sensors, and a solar orientation sensor, with manual attitude controls locked behind a 3-digit numeric keypad.",
-        timeline: [
-          { date: "06:07 UTC", event: "Launch from Baikonur Cosmodrome." },
-          { date: "07:25 UTC", event: "TDU-1 retrorocket fires for 42 seconds." },
-          { date: "07:55 UTC", event: "Safe parachute landing in Saratov Oblast." }
-        ]
+        agency: "USSR",
+        date: "12 April 1961",
+        subtitle: "First Human Spaceflight",
+        description: "Carried Soviet cosmonaut Yuri Gagarin into space, making him the first human to orbit the Earth.",
+        crew: "1 Cosmonaut"
       },
       {
-        id: "apollo-11",
         name: "Apollo 11",
-        subtitle: "First Crewed Lunar Landing Mission",
         agency: "NASA",
-        category: "Lunar",
-        status: "Completed (24 July 1969)",
-        launchDate: "16 July 1969",
-        launchVehicle: "Saturn V (SA-506)",
-        launchSite: "Kennedy Space Center, LC-39A",
-        mass: "43,901 kg (CSM Columbia + LM Eagle)",
-        orbit: "Selenocentric / Lunar Surface (Sea of Tranquility)",
-        crew: "Neil Armstrong (CDR), Buzz Aldrin (LMP), Michael Collins (CMP)",
-        software: "Apollo Guidance Computer (AGC Block II) — Luminary 1A (LM) & Comanche 55 (CSM) in AGC Assembly",
-        overview: "Apollo 11 landed the first humans on the Moon on 20 July 1969, returning 21.55 kg of lunar basalt and regolith samples to Earth.",
-        missionHistory: "Armstrong and Aldrin undocked Lunar Module Eagle and landed at Tranquility Base with under 30 seconds of hover fuel remaining, conducting a 2-hour 31-minute EVA while Collins orbited overhead in Columbia.",
-        softwareArchitecture: "Engineered at the MIT Instrumentation Laboratory under Margaret Hamilton, the AGC ran on 2,048 words of erasable magnetic-core RAM and 36,864 words of woven core-rope ROM. Its priority-driven Executive scheduler saved the descent during the famous 1202/1201 radar interrupt alarms.",
-        timeline: [
-          { date: "16 Jul 1969", event: "Saturn V launches from LC-39A." },
-          { date: "20 Jul 1969", event: "Lunar Module Eagle lands at Mare Tranquillitatis." },
-          { date: "24 Jul 1969", event: "Columbia splashes down in the North Pacific Ocean." }
-        ]
+        date: "16 July 1969",
+        subtitle: "First Human Moon Landing",
+        description: "Delivered astronauts Neil Armstrong and Buzz Aldrin to the lunar surface while Michael Collins orbited above.",
+        crew: "3 Astronauts"
       },
       {
-        id: "voyager-1",
         name: "Voyager 1",
-        subtitle: "Interstellar Space Probe & Grand Tour Explorer",
         agency: "NASA",
-        category: "Deep Space",
-        status: "Active (Interstellar Space — 25+ Billion km)",
-        launchDate: "5 September 1977",
-        launchVehicle: "Titan IIIE / Centaur",
-        launchSite: "Cape Canaveral, LC-41",
-        mass: "825.5 kg",
-        orbit: "Heliocentric Hyperbolic Escape Trajectory",
-        crew: "Uncrewed (Carries Voyager Golden Record)",
-        software: "Custom Assembly across dual-redundant CCS, FDS, and AACS flight computers (~69.63 KB total memory)",
-        overview: "Built by NASA's Jet Propulsion Laboratory (JPL), Voyager 1 explored Jupiter and Saturn before becoming the first human-made object to enter interstellar space.",
-        missionHistory: "Discovered active volcanism on Io (1979), studied Titan's nitrogen atmosphere (1980), captured the Pale Blue Dot portrait (1990), and crossed the heliopause on 25 August 2012.",
-        softwareArchitecture: "Operates six processors across three dual-redundant subsystems (CCS, FDS, AACS) with ~69.63 KB of total memory. JPL engineers still patch its Assembly code remotely across light-day radio distances.",
-        timeline: [
-          { date: "5 Sep 1977", event: "Launched aboard Titan IIIE." },
-          { date: "5 Mar 1979", event: "Closest approach to Jupiter." },
-          { date: "25 Aug 2012", event: "Enters interstellar space." }
-        ]
+        date: "5 September 1977",
+        subtitle: "Interstellar Space Explorer",
+        description: "Currently the most distant human-made object from Earth, having entered interstellar space after exploring the outer gas giants.",
+        crew: "Uncrewed"
       },
       {
-        id: "iss",
-        name: "International Space Station (ISS)",
-        subtitle: "Multinational Modular Orbital Laboratory",
-        agency: "NASA / Roscosmos / ESA / JAXA / CSA",
-        category: "Station",
-        status: "Active (Continuously Crewed since Nov 2000)",
-        launchDate: "20 November 1998 (Zarya module)",
-        launchVehicle: "Proton-K, Space Shuttle, Soyuz, Falcon 9",
-        launchSite: "Baikonur & Kennedy Space Center",
-        mass: "450,000+ kg",
-        orbit: "Low Earth Orbit (~408 km, 51.6° inclination)",
-        crew: "Expedition Crews (typically 7 astronauts/cosmonauts)",
-        software: "Command & Data Handling (C&DH) in Ada 95 on MIL-STD-1553B buses + Debian Linux crew laptops",
-        overview: "The largest modular space station in low Earth orbit, operated jointly by five space agencies as a permanent microgravity research laboratory.",
-        missionHistory: "Assembled across more than 40 launch flights starting in 1998, with uninterrupted human occupation since Expedition 1 arrived in November 2000.",
-        softwareArchitecture: "U.S. segment MDM computers run radiation-hardened Intel 386SX processors programmed in Ada 95 over MIL-STD-1553B buses; Russian modules use triple-redundant Argon-16/TVM flight computers.",
-        timeline: [
-          { date: "20 Nov 1998", event: "Zarya control module launches." },
-          { date: "2 Nov 2000", event: "Expedition 1 begins continuous human presence." },
-          { date: "30 May 2020", event: "SpaceX Crew Dragon Demo-2 docks." }
-        ]
+        name: "Hubble Space Telescope",
+        agency: "NASA",
+        date: "24 April 1990",
+        subtitle: "Observatory in Low Earth Orbit",
+        description: "Revolutionized astronomy by providing deep, high-resolution views of the universe free from atmospheric distortion.",
+        crew: "Uncrewed (Serviced by Shuttle)"
       },
       {
-        id: "jwst",
+        name: "International Space Station",
+        agency: "NASA / ESA",
+        date: "20 November 1998",
+        subtitle: "Habitable Orbital Laboratory",
+        description: "A modular space station serving as a microgravity and space environment research laboratory continuously occupied since 2000.",
+        crew: "Expedition Crews"
+      },
+      {
         name: "James Webb Space Telescope",
-        subtitle: "Segmented Infrared Deep-Universe Observatory",
-        agency: "NASA / ESA / CSA",
-        category: "Observatory",
-        status: "Active (Sun–Earth L2 Halo Orbit)",
-        launchDate: "25 December 2021",
-        launchVehicle: "Ariane 5 ECA+",
-        launchSite: "Guiana Space Centre, ELA-3",
-        mass: "6,161.4 kg",
-        orbit: "Sun–Earth L2 Halo Orbit (1.5 million km from Earth)",
-        crew: "Uncrewed",
-        software: "VxWorks RTOS on RAD750 flight computer + JavaScript-driven onboard science script engine",
-        overview: "The largest optical/infrared telescope in space, featuring a 6.5-meter gold-coated beryllium mirror composed of 18 hexagonal segments.",
-        missionHistory: "Completed 344 single-point-of-failure deployments en route to L2 and began releasing deep-field infrared observations in July 2022.",
-        softwareArchitecture: "Controlled by a BAE RAD750 processor running VxWorks and C flight software, paired with an onboard JavaScript interpreter (Script Processor) that executes science observation sequences.",
-        timeline: [
-          { date: "25 Dec 2021", event: "Launched aboard Ariane 5." },
-          { date: "24 Jan 2022", event: "Arrives at Sun–Earth L2." },
-          { date: "12 Jul 2022", event: "First full-color deep-field images released." }
-        ]
+        agency: "NASA / ESA",
+        date: "25 December 2021",
+        subtitle: "Infrared Space Observatory",
+        description: "Designed primarily to conduct infrared astronomy, peering back over 13.5 billion years to view the first galaxies formed.",
+        crew: "Uncrewed"
       },
       {
-        id: "chandrayaan-3",
-        name: "Chandrayaan-3",
-        subtitle: "First Lunar South Polar Soft Landing",
-        agency: "ISRO",
-        category: "Lunar",
-        status: "Completed (Surface mission Aug–Sep 2023)",
-        launchDate: "14 July 2023",
-        launchVehicle: "LVM3-M4",
-        launchSite: "Satish Dhawan Space Centre, SLP",
-        mass: "3,900 kg (Propulsion + Vikram Lander + Pragyan Rover)",
-        orbit: "Lunar Surface (69.37° S, 32.32° E — Statio Shiv Shakti)",
-        crew: "Uncrewed (Vikram Lander & Pragyan Rover)",
-        software: "Custom RTOS with Autonomous Hazard Detection & Avoidance (HDA) C/C++ closed-loop guidance",
-        overview: "ISRO's third lunar mission achieved India's first soft landing on the Moon and humanity's first touchdown near the lunar south pole.",
-        missionHistory: "Vikram executed a four-phase autonomous powered descent on 23 August 2023 and deployed the Pragyan rover, which confirmed sulfur and trace elements in the south polar soil.",
-        softwareArchitecture: "Built on a failure-based design philosophy in C/C++, fusing Laser Doppler Velocimeter (LDV) sensors and optical Hazard Detection & Avoidance cameras for autonomous retargeting.",
-        timeline: [
-          { date: "14 Jul 2023", event: "Launched aboard LVM3-M4 from Sriharikota." },
-          { date: "23 Aug 2023", event: "Vikram soft-lands near the lunar south pole." },
-          { date: "2 Sep 2023", event: "Pragyan rover completes traverse and enters lunar night sleep." }
-        ]
-      },
-      {
-        id: "change-6",
         name: "Chang'e 6",
-        subtitle: "First Lunar Far-Side Sample Return Mission",
         agency: "CNSA",
-        category: "Lunar",
-        status: "Completed (25 June 2024)",
-        launchDate: "3 May 2024",
-        launchVehicle: "Long March 5 Y8",
-        launchSite: "Wenchang Space Launch Site, LC-1",
-        mass: "8,200 kg (Orbiter, Lander, Ascender, Returner)",
-        orbit: "Apollo Basin, South Pole–Aitken Basin (Lunar Far Side)",
-        crew: "Uncrewed Robotic Sample Return",
-        software: "SpaceOS / Real-Time C/C++ autonomous terrain-relative navigation & Queqiao-2 relay telemetry",
-        overview: "CNSA robotic lunar sample-return mission that delivered 1,935.3 grams of material from the far side of the Moon to Earth.",
-        missionHistory: "Communicating via the Queqiao-2 relay satellite, Chang'e 6 landed in Apollo Basin, collected core and surface samples, performed autonomous lunar-orbit docking, and returned to Inner Mongolia.",
-        softwareArchitecture: "Utilized autonomous vision-based obstacle avoidance, robotic lunar-orbit rendezvous software, and SpaceOS real-time flight control.",
-        timeline: [
-          { date: "3 May 2024", event: "Launched from Wenchang aboard Long March 5." },
-          { date: "1 Jun 2024", event: "Touches down in Apollo Basin on the lunar far side." },
-          { date: "25 Jun 2024", event: "Return capsule lands with 1,935.3 g of samples." }
-        ]
+        date: "3 May 2024",
+        subtitle: "Lunar Far Side Sample Return",
+        description: "Historic robotic mission that successfully collected soil and rock samples from the unexplored far side of the Moon.",
+        crew: "Uncrewed"
+      },
+      {
+        name: "Perseverance",
+        agency: "NASA",
+        date: "30 July 2020",
+        subtitle: "Astrobiology & Sample-Caching Mars Rover",
+        description: "Exploring Jezero Crater on Mars to search for signs of ancient microbial life and cache core samples for future return.",
+        crew: "Uncrewed"
+      },
+      {
+        name: "Mangalyaan (MOM)",
+        agency: "ISRO",
+        date: "5 November 2013",
+        subtitle: "First Asian Interplanetary Mars Probe",
+        description: "ISRO's maiden interplanetary venture, making India the first nation to achieve Martian orbit on its very first attempt.",
+        crew: "Uncrewed"
       }
     ];
 
-    let activeCategory = "ALL";
-    let showOnlySaved = false;
-    let currentOpenId = null;
-    let savedIds = JSON.parse(localStorage.getItem("cosmopedia_saved") || "[]");
-    let liveSearchTimer = null;
+    const grid = document.getElementById('missionGrid');
+    const searchInput = document.getElementById('searchInput');
+    const agencyFilter = document.getElementById('agencyFilter');
 
-    const grid = document.getElementById("cardsGrid");
-    const searchInput = document.getElementById("searchInput");
-    const agencyFilter = document.getElementById("agencyFilter");
-    const liveResultsBox = document.getElementById("liveResultsBox");
-    const liveResultsList = document.getElementById("liveResultsList");
+    function renderMissions(data) {
+      if (data.length === 0) {
+        grid.innerHTML = `<div class="no-results">No missions found matching your criteria.</div>`;
+        return;
+      }
 
-    function updateSavedCounter() {
-      document.getElementById("favCount").textContent = savedIds.length;
+      grid.innerHTML = data.map(m => `
+        <div class="mission-card">
+          <div>
+            <div class="card-header">
+              <span class="agency-badge">${m.agency}</span>
+              <span class="launch-date">${m.date}</span>
+            </div>
+            <h2>${m.name}</h2>
+            <p class="mission-subtitle">${m.subtitle}</p>
+            <p class="description">${m.description}</p>
+          </div>
+          <div class="card-footer">
+            <span class="crew"><strong>Crew:</strong> ${m.crew}</span>
+            <a href="#" class="read-more">Read Entry &rarr;</a>
+          </div>
+        </div>
+      `).join('');
     }
 
-    function renderDirectory() {
-      const query = searchInput.value.trim().toLowerCase();
-      const agency = agencyFilter.value;
+    function filterMissions() {
+      const query = searchInput.value.toLowerCase();
+      const selectedAgency = agencyFilter.value;
 
-      const filtered = SPACECRAFT_DB.filter(sc => {
-        const matchCat = activeCategory === "ALL" || sc.category === activeCategory;
-        const matchAgency = agency === "ALL" || sc.agency.toLowerCase().includes(agency.toLowerCase());
-        const matchSaved = !showOnlySaved || savedIds.includes(sc.id);
-        const matchText =
-          !query ||
-          sc.name.toLowerCase().includes(query) ||
-          sc.subtitle.toLowerCase().includes(query) ||
-          sc.agency.toLowerCase().includes(query) ||
-          sc.crew.toLowerCase().includes(query) ||
-          sc.software.toLowerCase().includes(query) ||
-          sc.overview.toLowerCase().includes(query);
-        return matchCat && matchAgency && matchSaved && matchText;
+      const filtered = missions.filter(m => {
+        const matchesSearch = m.name.toLowerCase().includes(query) || 
+                              m.description.toLowerCase().includes(query) || 
+                              m.subtitle.toLowerCase().includes(query);
+        const matchesAgency = selectedAgency === 'ALL' || m.agency.includes(selectedAgency);
+        return matchesSearch && matchesAgency;
       });
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div style="grid-column: 1/-1; background: rgba(15,23,42,0.85); border: 1px solid var(--border); border-radius: 14px; padding: 24px; text-align: center;">
-            <p style="margin-bottom: 12px; color: #cbd5e1;">Searching the complete global archive of 18,000+ launched spacecraft for <strong>"${searchInput.value || 'Spacecraft'}"</strong>...</p>
-            <button onclick="searchGlobalArchive()">Load Full Wikipedia Technical Article</button>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(sc => {
-        const isSaved = savedIds.includes(sc.id);
-        return `
-          <div class="card" onclick="openLocalArticle('${sc.id}')">
-            <div>
-              <div class="card-top">
-                <span class="agency-tag">${sc.agency}</span>
-                <span class="status-dot">${isSaved ? "★ Saved" : sc.launchDate}</span>
-              </div>
-              <h3>${sc.name}</h3>
-              <div class="card-meta">${sc.subtitle}</div>
-              <p>${sc.overview.slice(0, 138)}...</p>
-            </div>
-            <div class="card-footer">
-              <span><strong>Crew:</strong> ${sc.crew.split("(")[0].slice(0, 22)}${sc.crew.length > 22 ? "..." : ""}</span>
-              <span style="color: #7dd3fc;">Read Full Entry →</span>
-            </div>
-          </div>
-        `;
-      }).join("");
+      renderMissions(filtered);
     }
 
-    function openLocalArticle(id) {
-      const sc = SPACECRAFT_DB.find(item => item.id === id);
-      if (!sc) return;
+    searchInput.addEventListener('input', filterMissions);
+    agencyFilter.addEventListener('change', filterMissions);
 
-      currentOpenId = id;
-      document.getElementById("bookmarkBtn").style.display = "inline-block";
-      updateBookmarkButton();
-      document.getElementById("directoryView").style.display = "none";
-      const articleView = document.getElementById("articleView");
-      articleView.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-
-      const timelineHtml = sc.timeline.map(t => `
-        <div class="timeline-item"><strong>${t.date}:</strong> ${t.event}</div>
-      `).join("");
-
-      document.getElementById("articleContainer").innerHTML = `
-        <div class="article-header">
-          <h1>${sc.name}</h1>
-          <div class="article-subtitle">${sc.subtitle} • ${sc.agency}</div>
-        </div>
-        <div class="article-layout">
-          <div class="article-body">
-            <div class="toc">
-              <div class="toc-title">Article Contents</div>
-              <ul>
-                <li><a href="#sec-overview">1. Mission Overview</a></li>
-                <li><a href="#sec-history">2. Flight & Mission History</a></li>
-                <li><a href="#sec-software">3. Flight Software & Avionics</a></li>
-                <li><a href="#sec-timeline">4. Key Mission Milestones</a></li>
-              </ul>
-            </div>
-
-            <h2 id="sec-overview">1. Mission Overview</h2>
-            <p>${sc.overview}</p>
-
-            <h2 id="sec-history">2. Flight & Mission History</h2>
-            <p>${sc.missionHistory}</p>
-
-            <h2 id="sec-software">3. Flight Software & Avionics Architecture</h2>
-            <p>${sc.softwareArchitecture}</p>
-
-            <h2 id="sec-timeline">4. Key Mission Milestones</h2>
-            <div class="timeline-list">${timelineHtml}</div>
-
-            <h2>5. Expand Full Unabridged Wikipedia Record</h2>
-            <p>Need even deeper sub-system tables, launch trajectory logs, and full bibliography for ${sc.name}?</p>
-            <button onclick="openWikipediaArticleByTitle('${sc.name.replace(/'/g, "\\'")}')">Load Full Unabridged Archive Entry for ${sc.name}</button>
-          </div>
-
-          <aside class="infobox">
-            <div class="infobox-banner">${sc.name} — Telemetry & Specs</div>
-            <table>
-              <tr><th>Organisation</th><td>${sc.agency}</td></tr>
-              <tr><th>Mission Status</th><td>${sc.status}</td></tr>
-              <tr><th>Launch Date</th><td>${sc.launchDate}</td></tr>
-              <tr><th>Launch Vehicle</th><td>${sc.launchVehicle}</td></tr>
-              <tr><th>Launch Site</th><td>${sc.launchSite}</td></tr>
-              <tr><th>Launch Mass</th><td>${sc.mass}</td></tr>
-              <tr><th>Orbit / Target</th><td>${sc.orbit}</td></tr>
-              <tr><th>Crew</th><td>${sc.crew}</td></tr>
-              <tr><th>Onboard Software</th><td>${sc.software}</td></tr>
-            </table>
-          </aside>
-        </div>
-      `;
-    }
-
-    // Live multi-match search across all spacecraft on Wikipedia
-    async function fetchLiveSuggestions(query) {
-      if (query.length < 2) {
-        liveResultsBox.style.display = "none";
-        return;
-      }
-      try {
-        const agency = agencyFilter.value !== "ALL" ? ` ${agencyFilter.value}` : "";
-        const res = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=9&srsearch=${encodeURIComponent(query + agency + " spacecraft mission satellite")}&format=json&origin=*`);
-        const data = await res.json();
-        const hits = data?.query?.search || [];
-        if (hits.length === 0) {
-          liveResultsBox.style.display = "none";
-          return;
-        }
-        document.getElementById("liveResultsTitle").textContent = `Global Orbital Archive Matches for "${query}" (${hits.length} Missions)`;
-        liveResultsList.innerHTML = hits.map(hit => {
-          const cleanSnippet = hit.snippet.replace(/<[^>]*>?/gm, "");
-          return `
-            <div class="live-item" onclick="openWikipediaArticleByTitle('${hit.title.replace(/'/g, "\\'")}')">
-              <h4>${hit.title}</h4>
-              <p>${cleanSnippet}...</p>
-            </div>
-          `;
-        }).join("");
-        liveResultsBox.style.display = "block";
-      } catch (e) {
-        liveResultsBox.style.display = "none";
-      }
-    }
-
-    async function searchGlobalArchive() {
-      const rawQuery = searchInput.value.trim();
-      if (!rawQuery) {
-        alert("Enter any spacecraft name (e.g., Aditya-L1, Cassini, Soyuz MS-25, Perseverance, Mir, Tiangong, Starlink).");
-        return;
-      }
-      await fetchLiveSuggestions(rawQuery);
-      const firstCard = liveResultsList.querySelector(".live-item");
-      if (firstCard) firstCard.click();
-    }
-
-    // Fetches full multi-section Wikipedia article + real Infobox fields + spacecraft image
-    async function openWikipediaArticleByTitle(pageTitle) {
-      currentOpenId = null;
-      document.getElementById("bookmarkBtn").style.display = "none";
-      document.getElementById("directoryView").style.display = "none";
-      const articleView = document.getElementById("articleView");
-      articleView.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-
-      document.getElementById("articleContainer").innerHTML = `
-        <div style="text-align:center; padding: 50px 20px;">
-          <h2>Retrieving Full Aerospace Record for ${pageTitle}...</h2>
-          <p style="color: var(--text-muted); margin-top: 8px;">Extracting mission history, onboard software details, crew roster, launch telemetry, and imagery.</p>
-        </div>
-      `;
-
-      try {
-        // 1. Fetch plain-text full article sections + thumbnail + links
-        const [extractRes, parseRes] = await Promise.all([
-          fetch(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts|pageimages|links&explaintext=1&pithumbsize=600&pllimit=20&titles=${encodeURIComponent(pageTitle)}&format=json&origin=*`),
-          fetch(`https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(pageTitle)}&prop=text&section=0&format=json&origin=*`)
-        ]);
-
-        const extractData = await extractRes.json();
-        const parseData = await parseRes.json();
-
-        const pages = extractData.query.pages;
-        const pageObj = pages[Object.keys(pages)[0]];
-        const fullText = pageObj.extract || "No detailed article text available.";
-        const thumbUrl = pageObj.thumbnail?.source || "";
-
-        // 2. Parse real Wikipedia Infobox rows from section 0 HTML
-        let infoboxRowsHtml = "";
-        if (parseData?.parse?.text?.["*"]) {
-          const tempDiv = document.createElement("div");
-          tempDiv.innerHTML = parseData.parse.text["*"];
-          const infobox = tempDiv.querySelector(".infobox");
-          if (infobox) {
-            infobox.querySelectorAll("tr").forEach(tr => {
-              const th = tr.querySelector("th");
-              const td = tr.querySelector("td");
-              if (th && td) {
-                const label = th.innerText.trim();
-                const val = td.innerText.replace(/\[\d+\]/g, "").trim();
-                if (label && val && label.length < 45 && val.length < 220) {
-                  infoboxRowsHtml += `<tr><th>${label}</th><td>${val}</td></tr>`;
-                }
-              }
-            });
-          }
-        }
-
-        if (!infoboxRowsHtml) {
-          infoboxRowsHtml = `
-            <tr><th>Spacecraft</th><td>${pageTitle}</td></tr>
-            <tr><th>Archive Source</th><td>Global Orbital & Deep-Space Registry</td></tr>
-          `;
-        }
-
-        // 3. Parse ALL Wikipedia sections & build dynamic Table of Contents
-        const rawSections = fullText.split(/\n==+\s*/);
-        const leadParagraphs = rawSections[0]
-          .split("\n")
-          .filter(p => p.trim())
-          .map(p => `<p>${p}</p>`)
-          .join("");
-
-        let tocHtml = `<li><a href="#sec-lead">1. Mission Overview</a></li>`;
-        let bodySectionsHtml = "";
-        let secIndex = 2;
-
-        for (let i = 1; i < rawSections.length; i++) {
-          const splitHeader = rawSections[i].split(/\s*==+\n/);
-          if (splitHeader.length === 2) {
-            const secTitle = splitHeader[0].trim();
-            if (["References", "External links", "Further reading", "See also", "Notes", "Bibliography"].includes(secTitle)) continue;
-
-            const paragraphs = splitHeader[1]
-              .split("\n")
-              .filter(p => p.trim())
-              .map(p => `<p>${p}</p>`)
-              .join("");
-
-            if (paragraphs) {
-              const anchor = `sec-wiki-${secIndex}`;
-              tocHtml += `<li><a href="#${anchor}">${secIndex}. ${secTitle}</a></li>`;
-              bodySectionsHtml += `<h2 id="${anchor}">${secIndex}. ${secTitle}</h2>${paragraphs}`;
-              secIndex++;
-            }
-          }
-        }
-
-        // 4. Related mission links
-        const relatedLinks = (pageObj.links || [])
-          .map(l => l.title)
-          .filter(t => !t.includes(":") && !t.startsWith("List of"))
-          .slice(0, 10);
-
-        const relatedHtml = relatedLinks.length
-          ? `<h2>Related Missions, Systems & Agencies</h2>
-             <div class="related-pills">
-               ${relatedLinks.map(t => `<span class="related-pill" onclick="openWikipediaArticleByTitle('${t.replace(/'/g, "\\'")}')">${t}</span>`).join("")}
-             </div>`
-          : "";
-
-        document.getElementById("articleContainer").innerHTML = `
-          <div class="article-header">
-            <h1>${pageTitle}</h1>
-            <div class="article-subtitle">Global Orbital & Deep-Space Encyclopedia • Full Multi-Section Technical Record</div>
-          </div>
-          <div class="article-layout">
-            <div class="article-body">
-              <div class="toc">
-                <div class="toc-title">Article Contents (${secIndex - 1} Sections)</div>
-                <ul>${tocHtml}</ul>
-              </div>
-              <h2 id="sec-lead">1. Mission Overview</h2>
-              ${leadParagraphs}
-              ${bodySectionsHtml}
-              ${relatedHtml}
-            </div>
-            <aside class="infobox">
-              <div class="infobox-banner">${pageTitle}</div>
-              ${thumbUrl ? `<img class="infobox-img" src="${thumbUrl}" alt="${pageTitle}" />` : ""}
-              <table>${infoboxRowsHtml}</table>
-            </aside>
-          </div>
-        `;
-      } catch (err) {
-        document.getElementById("articleContainer").innerHTML = `
-          <div style="padding: 30px; text-align: center;">
-            <h2>Unable to Load Record</h2>
-            <p style="color: var(--text-muted); margin: 10px 0 18px;">Check your internet connection or try searching another spacecraft designation.</p>
-            <button onclick="closeArticle()">Return to Directory</button>
-          </div>
-        `;
-      }
-    }
-
-    function closeArticle() {
-      document.getElementById("articleView").classList.remove("active");
-      document.getElementById("directoryView").style.display = "block";
-      document.getElementById("bookmarkBtn").style.display = "inline-block";
-      renderDirectory();
-    }
-
-    function toggleBookmarkCurrent() {
-      if (!currentOpenId) return;
-      if (savedIds.includes(currentOpenId)) {
-        savedIds = savedIds.filter(id => id !== currentOpenId);
-      } else {
-        savedIds.push(currentOpenId);
-      }
-      localStorage.setItem("cosmopedia_saved", JSON.stringify(savedIds));
-      updateSavedCounter();
-      updateBookmarkButton();
-    }
-
-    function updateBookmarkButton() {
-      const btn = document.getElementById("bookmarkBtn");
-      if (!currentOpenId) return;
-      btn.textContent = savedIds.includes(currentOpenId) ? "★ Saved in Bookmarks" : "☆ Save Mission";
-    }
-
-    function toggleFavoritesView() {
-      showOnlySaved = !showOnlySaved;
-      document.getElementById("favFilterBtn").classList.toggle("active", showOnlySaved);
-      closeArticle();
-    }
-
-    document.querySelectorAll(".chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-        chip.classList.add("active");
-        activeCategory = chip.dataset.cat;
-        renderDirectory();
-      });
-    });
-
-    searchInput.addEventListener("input", () => {
-      renderDirectory();
-      clearTimeout(liveSearchTimer);
-      const q = searchInput.value.trim();
-      liveSearchTimer = setTimeout(() => fetchLiveSuggestions(q), 350);
-    });
-
-    agencyFilter.addEventListener("change", () => {
-      renderDirectory();
-      const q = searchInput.value.trim();
-      if (q.length >= 2) fetchLiveSuggestions(q);
-    });
-
-    updateSavedCounter();
-    renderDirectory();
+    // Initial render
+    renderMissions(missions);
   </script>
 </body>
 </html>
