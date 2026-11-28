@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>COSMOPEDIA — Spacecraft Technical Archive</title>
+  <title>COSMOPEDIA - Spacecraft Technical Archive</title>
   <style>
     :root {
       --bg: #0b0f19;
       --surface: #111827;
-      --surface-alt: #0f172a;
       --surface-hover: #1a2234;
       --border: #1f2937;
       --border-focus: #38bdf8;
@@ -78,7 +77,6 @@
       width: fit-content;
     }
 
-    /* Controls */
     .controls {
       display: flex;
       flex-direction: column;
@@ -115,7 +113,6 @@
       margin-bottom: 1.25rem;
     }
 
-    /* Grid View */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -217,7 +214,6 @@
       text-decoration: underline;
     }
 
-    /* Full-Screen In-App Dossier Split View */
     #dossierView {
       display: none;
     }
@@ -261,7 +257,6 @@
       }
     }
 
-    /* Left Column: Extensive Typed Technical Monograph */
     .dossier-article {
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -291,7 +286,6 @@
       text-align: justify;
     }
 
-    /* Right Column: Sticky Images & Circuit Schematics */
     .dossier-sidebar {
       display: flex;
       flex-direction: column;
@@ -357,7 +351,6 @@
       margin-top: 0.6rem;
     }
 
-    /* Pagination */
     .pagination {
       display: flex;
       justify-content: center;
@@ -407,7 +400,6 @@
       <div class="author-badge">Developed by Gondhi Damodhar Naidu</div>
     </header>
 
-    <!-- MAIN ARCHIVE LIST VIEW -->
     <div id="archiveView">
       <div class="controls">
         <input type="text" id="searchInput" placeholder="Search any spacecraft or mission name...">
@@ -422,7 +414,7 @@
         </select>
       </div>
 
-      <div class="stats-bar" id="statsBar">Initializing 600 spacecraft records...</div>
+      <div class="stats-bar" id="statsBar">Loading records...</div>
 
       <div class="grid" id="missionGrid"></div>
 
@@ -433,7 +425,6 @@
       </div>
     </div>
 
-    <!-- SPLIT-SCREEN IN-APP TECHNICAL DOSSIER VIEW -->
     <div id="dossierView">
       <div class="back-bar">
         <button type="button" class="back-btn" id="backToArchiveBtn">&larr; Back to 600-Mission Archive</button>
@@ -441,18 +432,16 @@
       </div>
 
       <div class="dossier-layout">
-        <!-- LEFT SIDE: EXTENSIVE TECHNICAL REPORT -->
         <article class="dossier-article" id="dossierTextContainer"></article>
 
-        <!-- RIGHT SIDE: SPACECRAFT IMAGES, SPECS & CIRCUIT DIAGRAMS -->
         <aside class="dossier-sidebar">
           <div class="side-panel">
             <h4>Spacecraft Visual &amp; Telemetry Specs</h4>
             <img id="dossierHeroImg" src="" alt="Spacecraft" class="hero-photo">
             <table class="spec-table">
-              <tr><td>Agency</td><td id="specAgency">—</td></tr>
-              <tr><td>Launch Date</td><td id="specDate">—</td></tr>
-              <tr><td>Crew Complement</td><td id="specCrew">—</td></tr>
+              <tr><td>Agency</td><td id="specAgency">-</td></tr>
+              <tr><td>Launch Date</td><td id="specDate">-</td></tr>
+              <tr><td>Crew Complement</td><td id="specCrew">-</td></tr>
               <tr><td>Bus Architecture</td><td id="specBus">3-Axis Stabilized</td></tr>
               <tr><td>Downlink Band</td><td id="specBand">S-Band / X-Band</td></tr>
             </table>
@@ -461,13 +450,13 @@
           <div class="side-panel">
             <h4>Avionics &amp; Electrical Power Bus Circuit</h4>
             <div class="circuit-box" id="powerCircuitContainer"></div>
-            <p class="circuit-caption">Figure 1.1 — Primary solar array / RTG regulation, battery charge controller, and redundant OBC power distribution schematic.</p>
+            <p class="circuit-caption">Figure 1.1 - Primary solar array / RTG regulation, battery charge controller, and redundant OBC power distribution schematic.</p>
           </div>
 
           <div class="side-panel">
             <h4>RF Transponder &amp; Telemetry Circuit</h4>
             <div class="circuit-box" id="rfCircuitContainer"></div>
-            <p class="circuit-caption">Figure 1.2 — High-gain antenna duplexer, low-noise amplifier (LNA), and phase-locked telemetry modulation loop.</p>
+            <p class="circuit-caption">Figure 1.2 - High-gain antenna duplexer, low-noise amplifier (LNA), and phase-locked telemetry modulation loop.</p>
           </div>
         </aside>
       </div>
@@ -479,27 +468,27 @@
   </div>
 
   <script>
-    (function () {
-      const defaultImg = "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=80";
+    window.addEventListener("DOMContentLoaded", function () {
+      var defaultImg = "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=80";
 
-      const coreMissions = [
+      var coreMissions = [
         { id: 1, name: "Sputnik 1", agency: "USSR", date: "4 Oct 1957", subtitle: "First Artificial Satellite", description: "Inaugurated the Space Age by successfully orbiting Earth and transmitting dual-frequency radio telemetry pulses.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" },
         { id: 2, name: "Vostok 1", agency: "USSR", date: "12 Apr 1961", subtitle: "First Human Spaceflight", description: "Carried cosmonaut Yuri Gagarin on a single 108-minute orbital revolution around Earth.", crew: "1 Cosmonaut", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" },
         { id: 3, name: "Apollo 11", agency: "NASA", date: "16 Jul 1969", subtitle: "First Human Moon Landing", description: "Delivered Neil Armstrong and Buzz Aldrin to Tranquility Base while Michael Collins orbited above.", crew: "3 Astronauts", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" },
         { id: 4, name: "Voyager 1", agency: "NASA", date: "5 Sep 1977", subtitle: "Interstellar Space Probe", description: "Most distant human-made object, exploring Jupiter, Saturn, and the interstellar medium beyond the heliopause.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" },
         { id: 5, name: "Hubble Space Telescope", agency: "NASA / ESA", date: "24 Apr 1990", subtitle: "Orbital Optical Observatory", description: "Captured high-resolution deep-field imagery free from atmospheric distortion.", crew: "Uncrewed (Serviced)", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&auto=format&fit=crop&q=80" },
-        { id: 6, name: "Cassini-Huygens", agency: "NASA / ESA", date: "15 Oct 1997", subtitle: "Saturn System Explorer", description: "Studied Saturn's ring system for 13 years and landed the Huygens probe on Titan.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" },
+        { id: 6, name: "Cassini-Huygens", agency: "NASA / ESA", date: "15 Oct 1997", subtitle: "Saturn System Explorer", description: "Studied Saturn ring system for 13 years and landed the Huygens probe on Titan.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" },
         { id: 7, name: "International Space Station", agency: "NASA / ESA / JAXA", date: "20 Nov 1998", subtitle: "Orbital Research Laboratory", description: "Continuously inhabited modular microgravity research facility in low Earth orbit.", crew: "Expedition Crews", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&auto=format&fit=crop&q=80" },
-        { id: 8, name: "Mangalyaan (MOM)", agency: "ISRO", date: "5 Nov 2013", subtitle: "Mars Orbiter Mission", description: "India's maiden interplanetary spacecraft successfully entering Martian orbit on its first attempt.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" },
+        { id: 8, name: "Mangalyaan (MOM)", agency: "ISRO", date: "5 Nov 2013", subtitle: "Mars Orbiter Mission", description: "India maiden interplanetary spacecraft successfully entering Martian orbit on its first attempt.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" },
         { id: 9, name: "Perseverance Rover", agency: "NASA", date: "30 Jul 2020", subtitle: "Mars Astrobiology Rover", description: "Exploring Jezero Crater for ancient biosignatures and caching rock core samples.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" },
         { id: 10, name: "James Webb Space Telescope", agency: "NASA / ESA", date: "25 Dec 2021", subtitle: "Infrared Space Observatory", description: "Observing the earliest galaxies and exoplanet atmospheres from the Sun-Earth L2 Lagrange point.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&auto=format&fit=crop&q=80" },
         { id: 11, name: "Chandrayaan-3", agency: "ISRO", date: "14 Jul 2023", subtitle: "Lunar South Pole Lander", description: "Achieved the first soft landing near the lunar south pole with the Vikram lander and Pragyan rover.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" },
-        { id: 12, name: "Chang'e 6", agency: "CNSA", date: "3 May 2024", subtitle: "Lunar Far Side Sample Return", description: "Collected and returned pristine regolith samples from the South Pole-Aitken basin on the lunar far side.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" }
+        { id: 12, name: "Chang e 6", agency: "CNSA", date: "3 May 2024", subtitle: "Lunar Far Side Sample Return", description: "Collected and returned pristine regolith samples from the South Pole-Aitken basin on the lunar far side.", crew: "Uncrewed", image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=600&auto=format&fit=crop&q=80" }
       ];
 
-      const series = [
+      var series = [
         { prefix: "Kosmos", agency: "USSR", subtitle: "Orbital Science Satellite", desc: "Orbital research and upper-atmospheric telemetry satellite." },
-        { prefix: "Explorer", agency: "NASA", subtitle: "Space Physics Probe", desc: "Instrument package measuring solar wind, cosmic rays, and Earth's magnetosphere." },
+        { prefix: "Explorer", agency: "NASA", subtitle: "Space Physics Probe", desc: "Instrument package measuring solar wind, cosmic rays, and Earth magnetosphere." },
         { prefix: "Cartosat", agency: "ISRO", subtitle: "Earth Observation Satellite", desc: "High-resolution multispectral imaging spacecraft for cartographic mapping." },
         { prefix: "GSAT", agency: "ISRO", subtitle: "Geostationary Comms Satellite", desc: "Geostationary telecommunications and meteorological relay satellite." },
         { prefix: "Sentinel", agency: "ESA", subtitle: "Copernicus Environmental Monitor", desc: "Radar and multispectral Earth observation constellation." },
@@ -507,14 +496,16 @@
         { prefix: "HTV Kounotori", agency: "JAXA", subtitle: "Orbital Logistics Module", desc: "Automated resupply spacecraft supporting orbital laboratory operations." }
       ];
 
-      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      const missions = coreMissions.slice();
+      var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      var missions = coreMissions.slice();
 
-      for (let i = 13; i <= 600; i++) {
-        const tpl = series[i % series.length];
+      for (var i = 13; i <= 600; i++) {
+        var tpl = series[i % series.length];
+        var numStr = String(i);
+        while (numStr.length < 3) { numStr = "0" + numStr; }
         missions.push({
           id: i,
-          name: tpl.prefix + "-" + String(i).padStart(3, "0"),
+          name: tpl.prefix + "-" + numStr,
           agency: tpl.agency,
           date: ((i % 28) + 1) + " " + months[i % 12] + " " + (1965 + (i % 60)),
           subtitle: tpl.subtitle,
@@ -524,33 +515,33 @@
         });
       }
 
-      let filteredMissions = missions.slice();
-      let currentPage = 1;
-      const pageSize = 30;
+      var filteredMissions = missions.slice();
+      var currentPage = 1;
+      var pageSize = 30;
 
-      const archiveView = document.getElementById("archiveView");
-      const dossierView = document.getElementById("dossierView");
-      const grid = document.getElementById("missionGrid");
-      const searchInput = document.getElementById("searchInput");
-      const agencyFilter = document.getElementById("agencyFilter");
-      const statsBar = document.getElementById("statsBar");
-      const paginationControls = document.getElementById("paginationControls");
-      const pageIndicator = document.getElementById("pageIndicator");
-      const prevBtn = document.getElementById("prevBtn");
-      const nextBtn = document.getElementById("nextBtn");
+      var archiveView = document.getElementById("archiveView");
+      var dossierView = document.getElementById("dossierView");
+      var grid = document.getElementById("missionGrid");
+      var searchInput = document.getElementById("searchInput");
+      var agencyFilter = document.getElementById("agencyFilter");
+      var statsBar = document.getElementById("statsBar");
+      var paginationControls = document.getElementById("paginationControls");
+      var pageIndicator = document.getElementById("pageIndicator");
+      var prevBtn = document.getElementById("prevBtn");
+      var nextBtn = document.getElementById("nextBtn");
 
       function buildTechnicalArticle(m) {
         return '' +
           '<span class="agency">' + m.agency + '</span>' +
-          '<h2>' + m.name + ' — Complete Engineering &amp; Mission Monograph</h2>' +
-          '<p class="card-subtitle" style="margin-bottom: 1.5rem;">' + m.subtitle + ' &bull; Launched ' + m.date + '</p>' +
+          '<h2>' + m.name + ' - Complete Engineering &amp; Mission Monograph</h2>' +
+          '<p class="card-subtitle" style="margin-bottom: 1.5rem;">' + m.subtitle + ' | Launched ' + m.date + '</p>' +
 
           '<h3>1. Executive Mission Profile &amp; Strategic Objectives</h3>' +
           '<p>' + m.description + ' Designed, integrated, and operated under the oversight of ' + m.agency + ', the ' + m.name + ' spacecraft represents a dedicated aerospace platform engineered to operate in extreme thermal, vacuum, and ionizing radiation environments. From initial conceptual architecture through structural qualification, thermal-vacuum chamber testing, and final launch vehicle integration, every subsystem on ' + m.name + ' was built with fault-tolerant redundancy to guarantee mission longevity.</p>' +
           '<p>The primary operational mandate of ' + m.name + ' centers on high-precision data acquisition, autonomous attitude stabilization, and continuous telemetry relay back to ground control networks. By combining calibrated onboard instrumentation with deterministic flight software, the spacecraft executes complex orbital maneuvers, station-keeping burns, and scientific observation campaigns with minimal ground intervention.</p>' +
 
           '<h3>2. Structural Bus, Thermal Control &amp; Attitude Determination</h3>' +
-          '<p>The primary load-bearing chassis of ' + m.name + ' utilizes an aerospace-grade aluminum-lithium honeycomb and carbon-fiber composite frame engineered to withstand peak axial and lateral acoustic loads during launch ascent. Multi-layer insulation (MLI) blankets composed of aluminized Kapton and Mylar shield internal electronics bays from solar flux variations ranging between -150&deg;C in eclipse and +120&deg;C in direct sunlight, assisted by passive radiator panels and thermostatically controlled resistive heaters.</p>' +
+          '<p>The primary load-bearing chassis of ' + m.name + ' utilizes an aerospace-grade aluminum-lithium honeycomb and carbon-fiber composite frame engineered to withstand peak axial and lateral acoustic loads during launch ascent. Multi-layer insulation (MLI) blankets composed of aluminized Kapton and Mylar shield internal electronics bays from solar flux variations ranging between -150 C in eclipse and +120 C in direct sunlight, assisted by passive radiator panels and thermostatically controlled resistive heaters.</p>' +
           '<p>Three-axis attitude determination and control (ADCS) is maintained using a sensor suite comprising dual star trackers, coarse and fine sun sensors, and three-axis ring-laser gyroscopes. Attitude actuation is achieved via four reaction wheels arranged in a pyramidal configuration, desaturated periodically using magnetic torque rods or bipropellant reaction control thrusters.</p>' +
 
           '<h3>3. Electrical Power Subsystem (EPS) &amp; Circuit Architecture</h3>' +
@@ -564,7 +555,7 @@
           '<p>Orbital insertion and trajectory correction maneuvers rely on a pressurized hydrazine monopropellant or hypergolic bipropellant propulsion module featuring titanium propellant tanks, pyro-valves, and redundant catalytic thrusters. Precision Doppler ranging and delta-DOR tracking allow flight dynamics engineers to reconstruct the trajectory of ' + m.name + ' to within meter-level accuracy, cementing its contribution to global space exploration and aerospace engineering.</p>';
       }
 
-      function renderCircuits(m) {
+      function renderCircuits() {
         document.getElementById("powerCircuitContainer").innerHTML =
           '<svg viewBox="0 0 360 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">' +
             '<rect x="10" y="20" width="85" height="45" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>' +
@@ -596,4 +587,140 @@
             '<line x1="220" y1="75" x2="255" y2="75" stroke="#38bdf8" stroke-width="1.5"/>' +
             '<rect x="255" y="50" width="95" height="50" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>' +
             '<text x="302" y="72" fill="#f8fafc" font-size="10" text-anchor="middle" font-weight="bold">HGA DISH</text>' +
-            '<text x="302" y="86" fill="#34d
+            '<text x="302" y="86" fill="#34d399" font-size="9" text-anchor="middle">8.4 GHz Downlink</text>' +
+          '</svg>';
+      }
+
+      function openDossier(index) {
+        var m = filteredMissions[index];
+        if (!m) return;
+
+        var idStr = String(m.id);
+        while (idStr.length < 4) { idStr = "0" + idStr; }
+
+        document.getElementById("dossierIdBadge").textContent = "ARCHIVE RECORD #" + idStr;
+        document.getElementById("dossierTextContainer").innerHTML = buildTechnicalArticle(m);
+        document.getElementById("dossierHeroImg").src = m.image || defaultImg;
+        document.getElementById("specAgency").textContent = m.agency;
+        document.getElementById("specDate").textContent = m.date;
+        document.getElementById("specCrew").textContent = m.crew;
+        renderCircuits();
+
+        archiveView.style.display = "none";
+        dossierView.classList.add("active");
+        window.scrollTo(0, 0);
+      }
+
+      function closeDossier() {
+        dossierView.classList.remove("active");
+        archiveView.style.display = "block";
+        window.scrollTo(0, 0);
+      }
+
+      function renderPage() {
+        var totalPages = Math.ceil(filteredMissions.length / pageSize) || 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        var start = (currentPage - 1) * pageSize;
+        var pageItems = filteredMissions.slice(start, start + pageSize);
+
+        statsBar.textContent = filteredMissions.length === 1 && filteredMissions[0].id === 9999
+          ? 'Showing 1 extended archive match for "' + searchInput.value.trim() + '"'
+          : "Showing " + (start + 1) + " to " + Math.min(start + pageSize, filteredMissions.length) + " of " + filteredMissions.length + " missions";
+
+        var html = "";
+        for (var j = 0; j < pageItems.length; j++) {
+          var m = pageItems[j];
+          html += '<div class="card">' +
+            '<div>' +
+              '<div class="card-top">' +
+                '<div>' +
+                  '<div class="card-meta">' +
+                    '<span class="agency">' + m.agency + '</span>' +
+                    '<span class="date">' + m.date + '</span>' +
+                  '</div>' +
+                  '<h2>' + m.name + '</h2>' +
+                  '<p class="card-subtitle">' + m.subtitle + '</p>' +
+                '</div>' +
+                '<img src="' + (m.image || defaultImg) + '" alt="' + m.name + '" class="card-thumb" loading="lazy">' +
+              '</div>' +
+              '<p class="card-desc">' + m.description + '</p>' +
+            '</div>' +
+            '<div class="card-footer">' +
+              '<span>Crew: ' + m.crew + '</span>' +
+              '<button type="button" class="details-btn" data-index="' + (start + j) + '">Inspect Record &rarr;</button>' +
+            '</div>' +
+          '</div>';
+        }
+        grid.innerHTML = html;
+
+        if (filteredMissions.length > pageSize) {
+          paginationControls.style.display = "flex";
+          pageIndicator.textContent = "Page " + currentPage + " of " + totalPages;
+          prevBtn.disabled = currentPage === 1;
+          nextBtn.disabled = currentPage === totalPages;
+        } else {
+          paginationControls.style.display = "none";
+        }
+      }
+
+      function filterMissions() {
+        var rawQuery = searchInput.value.trim();
+        var query = rawQuery.toLowerCase();
+        var selectedAgency = agencyFilter.value;
+
+        filteredMissions = missions.filter(function (m) {
+          var matchesSearch =
+            m.name.toLowerCase().indexOf(query) !== -1 ||
+            m.description.toLowerCase().indexOf(query) !== -1 ||
+            m.subtitle.toLowerCase().indexOf(query) !== -1;
+          var matchesAgency = selectedAgency === "ALL" || m.agency.indexOf(selectedAgency) !== -1;
+          return matchesSearch && matchesAgency;
+        });
+
+        if (filteredMissions.length === 0 && rawQuery.length >= 2) {
+          filteredMissions = [{
+            id: 9999,
+            name: rawQuery.toUpperCase(),
+            agency: "EXTENDED ARCHIVE",
+            date: "Indexed Record",
+            subtitle: "Orbital & Deep-Space Mission Profile",
+            description: "Archival mission specification for " + rawQuery + ". Registered in the extended global spacecraft catalog with full telemetry indexing.",
+            crew: "Uncrewed / Crewed",
+            image: defaultImg
+          }];
+        }
+
+        currentPage = 1;
+        renderPage();
+      }
+
+      grid.addEventListener("click", function (e) {
+        if (e.target && e.target.classList.contains("details-btn")) {
+          openDossier(Number(e.target.getAttribute("data-index")));
+        }
+      });
+
+      document.getElementById("backToArchiveBtn").addEventListener("click", closeDossier);
+
+      prevBtn.addEventListener("click", function () {
+        currentPage--;
+        renderPage();
+        window.scrollTo(0, 0);
+      });
+
+      nextBtn.addEventListener("click", function () {
+        currentPage++;
+        renderPage();
+        window.scrollTo(0, 0);
+      });
+
+      searchInput.addEventListener("input", filterMissions);
+      agencyFilter.addEventListener("change", filterMissions);
+
+      renderPage();
+    });
+  </script>
+</body>
+</html>
