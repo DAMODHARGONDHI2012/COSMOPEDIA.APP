@@ -12,7 +12,7 @@ Search any spacecraft and explore its full mission story, from launch to the end
 - Works offline
 
 ## Built with
-- INDEX>HTML
+- INDEX.HTML
 -JSON
 - Spacecraft data stored in `assets/spacecraft.json`
 
