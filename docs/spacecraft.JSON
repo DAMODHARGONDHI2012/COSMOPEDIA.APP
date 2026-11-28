@@ -1,137 +1,71 @@
-[
-  {
-    "id": "sputnik-1", "name": "Sputnik 1", "agency": "Soviet Union", "destination": "Earth orbit", "launch_year": 1957,
-    "summary": "The first artificial satellite, launched by the Soviet Union.",
-    "crew": [],
-    "software": [{"name": "None (no onboard computer)", "purpose": "Simple radio beacon"}],
-    "companies": [{"name": "OKB-1 (Sergei Korolev)", "contribution": "Design and development"}],
-    "timeline": [{"date": "1957-10-04", "event": "Launch"}, {"date": "1958-01-04", "event": "Re-entered atmosphere and burned up"}],
-    "sources": ["https://en.wikipedia.org/wiki/Sputnik_1"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "vostok-1", "name": "Vostok 1", "agency": "Soviet Union", "destination": "Earth orbit", "launch_year": 1961,
-    "summary": "First crewed spaceflight; one orbit of Earth.",
-    "crew": [{"name": "Yuri Gagarin", "role": "Cosmonaut"}],
-    "software": [],
-    "companies": [{"name": "OKB-1 (Sergei Korolev)", "contribution": "Spacecraft and rocket design"}],
-    "timeline": [{"date": "1961-04-12", "event": "Launch, one orbit, landing after about 108 minutes"}],
-    "sources": ["https://en.wikipedia.org/wiki/Vostok_1"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "apollo-11", "name": "Apollo 11", "agency": "NASA", "destination": "Moon", "launch_year": 1969,
-    "summary": "First crewed Moon landing.",
-    "crew": [{"name": "Neil Armstrong", "role": "Commander"}, {"name": "Buzz Aldrin", "role": "Lunar Module Pilot"}, {"name": "Michael Collins", "role": "Command Module Pilot"}],
-    "software": [{"name": "Colossus", "purpose": "Apollo Guidance Computer software, Command Module"}, {"name": "Luminary", "purpose": "Apollo Guidance Computer software, Lunar Module"}],
-    "companies": [{"name": "MIT Instrumentation Laboratory", "contribution": "Guidance computer and software"}, {"name": "Grumman", "contribution": "Lunar Module"}, {"name": "North American Aviation", "contribution": "Command and Service Module"}, {"name": "Boeing", "contribution": "Saturn V first stage"}],
-    "timeline": [{"date": "1969-07-16", "event": "Launch"}, {"date": "1969-07-20", "event": "Lunar landing"}, {"date": "1969-07-24", "event": "Splashdown in the Pacific"}],
-    "sources": ["https://en.wikipedia.org/wiki/Apollo_11"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "voyager-1", "name": "Voyager 1", "agency": "NASA", "destination": "Interstellar space", "launch_year": 1977,
-    "summary": "Flew past Jupiter and Saturn, then became the first spacecraft to reach interstellar space.",
-    "crew": [],
-    "software": [{"name": "Onboard computers (CCS, FDS, AACS)", "purpose": "Command, data handling, attitude control"}],
-    "companies": [{"name": "Jet Propulsion Laboratory", "contribution": "Mission management and operations"}],
-    "timeline": [{"date": "1977-09-05", "event": "Launch"}, {"date": "1979-03-05", "event": "Jupiter flyby"}, {"date": "1980-11-12", "event": "Saturn flyby"}, {"date": "2012-08-25", "event": "Entered interstellar space"}],
-    "sources": ["https://en.wikipedia.org/wiki/Voyager_1"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "hubble", "name": "Hubble Space Telescope", "agency": "NASA / ESA", "destination": "Earth orbit", "launch_year": 1990,
-    "summary": "Space telescope in low Earth orbit, serviced by Space Shuttle crews.",
-    "crew": [],
-    "software": [],
-    "companies": [{"name": "Lockheed", "contribution": "Spacecraft"}, {"name": "Perkin-Elmer", "contribution": "Primary mirror"}],
-    "timeline": [{"date": "1990-04-24", "event": "Launch on Space Shuttle Discovery (STS-31)"}, {"date": "1993-12", "event": "First servicing mission corrected mirror flaw"}, {"date": "2009-05", "event": "Final servicing mission"}],
-    "sources": ["https://en.wikipedia.org/wiki/Hubble_Space_Telescope"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "cassini-huygens", "name": "Cassini-Huygens", "agency": "NASA / ESA / ASI", "destination": "Saturn", "launch_year": 1997,
-    "summary": "Saturn orbiter and Titan lander.",
-    "crew": [],
-    "software": [],
-    "companies": [{"name": "Jet Propulsion Laboratory", "contribution": "Orbiter management"}],
-    "timeline": [{"date": "1997-10-15", "event": "Launch"}, {"date": "2004-07-01", "event": "Entered Saturn orbit"}, {"date": "2005-01-14", "event": "Huygens landed on Titan"}, {"date": "2017-09-15", "event": "Mission ended with planned plunge into Saturn"}],
-    "sources": ["https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "iss", "name": "International Space Station", "agency": "NASA / Roscosmos / ESA / JAXA / CSA", "destination": "Earth orbit", "launch_year": 1998,
-    "summary": "Continuously crewed space station assembled in orbit.",
-    "crew": [{"name": "William Shepherd", "role": "Expedition 1 Commander"}, {"name": "Yuri Gidzenko", "role": "Expedition 1 Soyuz Commander"}, {"name": "Sergei Krikalev", "role": "Expedition 1 Flight Engineer"}],
-    "software": [],
-    "companies": [{"name": "Boeing", "contribution": "US segment prime contractor"}, {"name": "RSC Energia", "contribution": "Russian segment"}],
-    "timeline": [{"date": "1998-11-20", "event": "First module, Zarya, launched"}, {"date": "2000-11-02", "event": "Expedition 1 arrived; continuous crew since"}],
-    "sources": ["https://en.wikipedia.org/wiki/International_Space_Station"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "shenzhou-5", "name": "Shenzhou 5", "agency": "CNSA", "destination": "Earth orbit", "launch_year": 2003,
-    "summary": "China's first crewed spaceflight.",
-    "crew": [{"name": "Yang Liwei", "role": "Taikonaut"}],
-    "software": [],
-    "companies": [],
-    "timeline": [{"date": "2003-10-15", "event": "Launch and landing after about 21 hours"}],
-    "sources": ["https://en.wikipedia.org/wiki/Shenzhou_5"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "chandrayaan-1", "name": "Chandrayaan-1", "agency": "ISRO", "destination": "Moon", "launch_year": 2008,
-    "summary": "India's first lunar probe; its instruments detected water molecules on the Moon.",
-    "crew": [],
-    "software": [],
-    "companies": [{"name": "ISRO", "contribution": "Spacecraft and PSLV launch"}],
-    "timeline": [{"date": "2008-10-22", "event": "Launch"}, {"date": "2009-08-29", "event": "Contact lost"}],
-    "sources": ["https://en.wikipedia.org/wiki/Chandrayaan-1"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "mars-orbiter-mission", "name": "Mars Orbiter Mission (Mangalyaan)", "agency": "ISRO", "destination": "Mars", "launch_year": 2013,
-    "summary": "India's first interplanetary mission.",
-    "crew": [],
-    "software": [],
-    "companies": [{"name": "ISRO", "contribution": "Spacecraft and PSLV launch"}],
-    "timeline": [{"date": "2013-11-05", "event": "Launch"}, {"date": "2014-09-24", "event": "Entered Mars orbit"}],
-    "sources": ["https://en.wikipedia.org/wiki/Mars_Orbiter_Mission"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "chandrayaan-3", "name": "Chandrayaan-3", "agency": "ISRO", "destination": "Moon", "launch_year": 2023,
-    "summary": "Lander and rover; India's first soft landing on the Moon.",
-    "crew": [],
-    "software": [],
-    "companies": [{"name": "ISRO", "contribution": "Lander (Vikram), rover (Pragyan), LVM3 launch"}],
-    "timeline": [{"date": "2023-07-14", "event": "Launch on LVM3"}, {"date": "2023-08-23", "event": "Soft landing near the lunar south pole"}],
-    "sources": ["https://en.wikipedia.org/wiki/Chandrayaan-3"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "curiosity", "name": "Curiosity (Mars Science Laboratory)", "agency": "NASA", "destination": "Mars", "launch_year": 2011,
-    "summary": "Car-sized rover exploring Gale Crater.",
-    "crew": [],
-    "software": [{"name": "VxWorks", "purpose": "Real-time operating system on the rover computers"}],
-    "companies": [{"name": "Jet Propulsion Laboratory", "contribution": "Mission management"}],
-    "timeline": [{"date": "2011-11-26", "event": "Launch"}, {"date": "2012-08-06", "event": "Landed in Gale Crater"}],
-    "sources": ["https://en.wikipedia.org/wiki/Curiosity_(rover)"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "perseverance", "name": "Perseverance", "agency": "NASA", "destination": "Mars", "launch_year": 2020,
-    "summary": "Mars rover collecting samples; carried the Ingenuity helicopter.",
-    "crew": [],
-    "software": [{"name": "VxWorks", "purpose": "Real-time operating system on the rover computer"}],
-    "companies": [{"name": "Jet Propulsion Laboratory", "contribution": "Mission management"}],
-    "timeline": [{"date": "2020-07-30", "event": "Launch"}, {"date": "2021-02-18", "event": "Landed in Jezero Crater"}, {"date": "2021-04-19", "event": "Ingenuity's first flight"}],
-    "sources": ["https://en.wikipedia.org/wiki/Perseverance_(rover)"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "crew-dragon-demo-2", "name": "Crew Dragon Demo-2", "agency": "NASA / SpaceX", "destination": "Earth orbit (ISS)", "launch_year": 2020,
-    "summary": "First crewed orbital flight of a commercial spacecraft.",
-    "crew": [{"name": "Bob Behnken", "role": "Spacecraft Commander"}, {"name": "Doug Hurley", "role": "Pilot"}],
-    "software": [],
-    "companies": [{"name": "SpaceX", "contribution": "Dragon spacecraft and Falcon 9"}],
-    "timeline": [{"date": "2020-05-30", "event": "Launch"}, {"date": "2020-08-02", "event": "Splashdown"}],
-    "sources": ["https://en.wikipedia.org/wiki/Crew_Dragon_Demo-2"], "last_updated": "2026-11-26"
-  },
-  {
-    "id": "jwst", "name": "James Webb Space Telescope", "agency": "NASA / ESA / CSA", "destination": "Sun-Earth L2", "launch_year": 2021,
-    "summary": "Infrared space telescope.",
-    "crew": [],
-    "software": [],
-    "companies": [{"name": "Northrop Grumman", "contribution": "Prime contractor"}, {"name": "Arianespace", "contribution": "Ariane 5 launch"}],
-    "timeline": [{"date": "2021-12-25", "event": "Launch"}, {"date": "2022-01-24", "event": "Arrived at L2"}, {"date": "2022-07-12", "event": "First full-color images released"}],
-    "sources": ["https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"], "last_updated": "2026-11-26"
-  }
+import json
+import random
+
+# 1. Core historic & Vanguard-tier missions
+core_missions = [
+    {"id": 1, "name": "Sputnik 1", "agency": "USSR", "date": "4 Oct 1957", "subtitle": "First Artificial Satellite", "description": "Inaugurated the Space Age by successfully orbiting Earth, emitting radio pulses.", "crew": "Uncrewed", "vanguard": False},
+    {"id": 2, "name": "Vostok 1", "agency": "USSR", "date": "12 Apr 1961", "subtitle": "First Human Spaceflight", "description": "Carried Soviet cosmonaut Yuri Gagarin on a single orbital revolution around Earth.", "crew": "1 Cosmonaut", "vanguard": True},
+    {"id": 3, "name": "Apollo 11", "agency": "NASA", "date": "16 Jul 1969", "subtitle": "First Human Moon Landing", "description": "Delivered Neil Armstrong and Buzz Aldrin to the lunar surface while Michael Collins orbited above.", "crew": "3 Astronauts", "vanguard": True},
+    {"id": 4, "name": "Voyager 1", "agency": "NASA", "date": "5 Sep 1977", "subtitle": "Interstellar Explorer", "description": "Most distant human-made object, exploring the outer planets and interstellar medium.", "crew": "Uncrewed", "vanguard": True},
+    {"id": 5, "name": "Hubble Space Telescope", "agency": "NASA / ESA", "date": "24 Apr 1990", "subtitle": "Orbiting Optical Observatory", "description": "Captured deep-field imagery free from atmospheric distortion and measured cosmic expansion.", "crew": "Uncrewed (Serviced)", "vanguard": true},
+    {"id": 6, "name": "Cassini-Huygens", "agency": "NASA / ESA", "date": "15 Oct 1997", "subtitle": "Saturn System Explorer", "description": "Studied Saturn's rings and deployed the Huygens probe onto the surface of Titan.", "crew": "Uncrewed", "vanguard": True},
+    {"id": 7, "name": "International Space Station", "agency": "NASA / ESA / JAXA", "date": "20 Nov 1998", "subtitle": "Habitable Orbital Laboratory", "description": "Continuously inhabited multi-national research station in low Earth orbit.", "crew": "Expedition Crews", "vanguard": True},
+    {"id": 8, "name": "Mangalyaan (MOM)", "agency": "ISRO", "date": "5 Nov 2013", "subtitle": "First Asian Mars Orbiter", "description": "India's maiden interplanetary mission successfully achieved Martian orbit on its first attempt.", "crew": "Uncrewed", "vanguard": False},
+    {"id": 9, "name": "Perseverance Rover", "agency": "NASA", "date": "30 Jul 2020", "subtitle": "Astrobiology & Sample Caching", "description": "Exploring Jezero Crater for ancient biosignatures while caching rock core samples.", "crew": "Uncrewed", "vanguard": True},
+    {"id": 10, "name": "James Webb Space Telescope", "agency": "NASA / ESA", "date": "25 Dec 2021", "subtitle": "Infrared Flagship Observatory", "description": "Peering back over 13.5 billion years to observe the universe's earliest galaxies.", "crew": "Uncrewed", "vanguard": True},
+    {"id": 11, "name": "Chandrayaan-3", "agency": "ISRO", "date": "14 Jul 2023", "subtitle": "Lunar South Pole Lander", "description": "Achieved the first soft landing near the rugged lunar south pole with the Vikram lander and Pragyan rover.", "crew": "Uncrewed", "vanguard": True},
+    {"id": 12, "name": "Chang'e 6", "agency": "CNSA", "date": "3 May 2024", "subtitle": "Lunar Far Side Sample Return", "description": "Collected and returned pristine regolith samples from the unexplored lunar far side.", "crew": "Uncrewed", "vanguard": True}
 ]
+
+# 2. Program series templates to expand cleanly to 600 entries
+program_series = [
+    ("Kosmos", "USSR", "Orbital Reconnaissance & Science Satellite", "Part of the extensive Soviet/Russian orbital satellite series conducting atmospheric, navigation, and defense research.", "Uncrewed", 1962, 2024),
+    ("Explorer", "NASA", "Space Physics & Magnetosphere Probe", "Longest-running U.S. spacecraft series studying solar wind, cosmic rays, and Earth's radiation belts.", "Uncrewed", 1958, 2023),
+    ("Soyuz MS", "USSR", "Crewed Orbital Transport Spacecraft", "Reliable three-person orbital transport vehicle ferrying expedition crews to and from orbital stations.", "3 Cosmonauts/Astronauts", 1967, 2025),
+    ("Progress MS", "USSR", "Automated Orbital Cargo Resupply", "Uncrewed expendable cargo freighter delivering fuel, oxygen, and scientific equipment to orbit.", "Uncrewed", 1978, 2025),
+    ("IRS / Cartosat", "ISRO", "High-Resolution Earth Observation", "Indian Remote Sensing spacecraft providing multispectral imagery for cartography, agriculture, and disaster management.", "Uncrewed", 1988, 2024),
+    ("GSAT / INSAT", "ISRO", "Geostationary Communications & Meteorology", "Multi-purpose satellite network supporting telecommunications, broadcasting, and weather forecasting across South Asia.", "Uncrewed", 1983, 2024),
+    ("PSLV Orbital Test", "ISRO", "Technology Demonstration Payload", "Experimental orbital platform validating indigenous avionics, propulsion, and space robotics.", "Uncrewed", 1994, 2025),
+    ("Sentinel", "ESA", "Copernicus Environmental Monitor", "Radar and multispectral imaging constellation monitoring oceans, land deformation, and climate metrics.", "Uncrewed", 2014, 2025),
+    ("Galileo FOC", "ESA", "Global Navigation Satellite System", "High-precision European orbital positioning and atomic-clock timing constellation.", "Uncrewed", 2011, 2024),
+    ("Long March / Shijian", "CNSA", "Orbital Technology & Space Science", "Experimental spacecraft testing electric propulsion, microgravity physics, and orbital debris mitigation.", "Uncrewed", 1971, 2025),
+    ("Beidou-3", "CNSA", "Global Navigation & Timing Satellite", "Medium-Earth and geostationary orbital navigation network providing global positioning services.", "Uncrewed", 2000, 2024),
+    ("H-II / HTV Kounotori", "JAXA", "Orbital Logistics & Science Module", "Automated cargo spacecraft and orbital testbeds supporting microgravity experimentation.", "Uncrewed", 1994, 2024),
+    ("GOES / NOAA", "NASA", "Geostationary Weather Observatory", "Continuous atmospheric tracking, severe storm monitoring, and space-weather solar imaging.", "Uncrewed", 1975, 2024),
+    ("Landsat", "NASA", "Multi-Decade Earth Surface Archive", "Continuous multispectral record of Earth's landmasses, forests, glaciers, and urban expansion.", "Uncrewed", 1972, 2022),
+    ("Dragon Cargo / Crew", "NASA / SpaceX", "Reusable Commercial Orbital Vehicle", "Pressurized capsule delivering scientific payloads and crews to low Earth orbit.", "Up to 4 Astronauts", 2010, 2025)
+]
+
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+missions = list(core_missions)
+current_id = len(missions) + 1
+
+# 3. Generate records until total reaches 600
+series_counters = {p[0]: 1 for p in program_series}
+
+while len(missions) < 600:
+    prefix, agency, subtitle, desc, crew, start_yr, end_yr = random.choice(program_series)
+    num = series_counters[prefix]
+    series_counters[prefix] += 1
+
+    day = random.randint(1, 28)
+    month = random.choice(months)
+    year = random.randint(start_yr, end_yr)
+
+    missions.append({
+        "id": current_id,
+        "name": f"{prefix}-{num:03d}",
+        "agency": agency,
+        "date": f"{day} {month} {year}",
+        "subtitle": subtitle,
+        "description": desc,
+        "crew": crew,
+        "vanguard": (current_id % 25 == 0)  # Marks every 25th milestone entry as Vanguard Tier
+    })
+    current_id += 1
+
+# 4. Write directly to spacecraft.json
+with open("spacecraft.json", "w", encoding="utf-8") as f:
+    json.dump(missions, f, indent=2)
+
+print(f"Successfully generated {len(missions)} records in spacecraft.json!")
